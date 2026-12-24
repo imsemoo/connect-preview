@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="form-action 'none'; connect-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connect · Dashboard</title>
+<link rel="icon" href="assets/connect-symbol-light.svg">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<script defer src="js/dashboard.js"></script>
+<body data-theme="navy" data-mode="light">
+<svg hidden aria-hidden="true" class="symbols">
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3zM10 20v-6h4v6"/></symbol>
+<symbol id="posts" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="17" rx="2"/><path d="M9 8h7M9 12h7M9 16h4"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="M4 19v-6m7 6V5m7 14V9"/></symbol>
+<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4q7 4 0 8m2 3q4 1 4 6"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M11 4H4v16h7m-2-8h12m-5-5 5 5-5 5"/></symbol>
+<symbol id="tt" viewBox="0 0 24 24"><path stroke-width="3.6" d="M10 11a5 5 0 1 0 4 5V3q1 6 7 6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.6" r="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5zM21 3l-7.5 8.3M3 21l7.4-8.4"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 23v-9h3l.7-4H14V7c0-1 .6-1.7 2-1.7h2V2s-1.6-.3-3.4-.3C11 1.7 9.5 4 9.5 7v3h-3v4h3v9Z"/></symbol>
+</svg>
+<aside>
+<a class="brand" href="#overview"><img src="assets/connect-logo-light.svg" alt="Connect"></a>
+<nav>
+<a href="#overview"><svg><use href="#home"/></svg>Overview</a>
+<a href="#library"><svg><use href="#posts"/></svg>Posts</a>
+<a href="#planner"><svg><use href="#calendar"/></svg>Calendar</a>
+<a href="#insights"><svg><use href="#chart"/></svg>Analytics</a>
+<a href="#accounts"><svg><use href="#users"/></svg>Accounts</a>
+</nav>
+<h3>Channels</h3><div id="channels"></div>
+<a class="logout" href="Connect-Paper-en.html"><svg><use href="#exit"/></svg>Sign out</a>
+</aside>
+<button id="shade" hidden aria-label="Close"></button>
+<main>
+<header><button id="toggle" aria-label="Menu" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+<bdi class="studio"><i>T</i> Teen Studio</bdi><small>Demo</small>
+<a id="lang" href="dashboard.html">العربية</a>
+<a class="avatar" href="#accounts" aria-label="Accounts"><img src="assets/creator.png" alt=""></a></header>
+<div class="page">
+<div class="title"><div><h1 tabindex="-1">Overview</h1><div id="today"></div></div>
+<button id="create" class="primary"><svg><use href="#plus"/></svg>New post</button></div>
+<noscript>Enable JavaScript to use this demo.</noscript>
+<section id="overview" class="feature">
+<article class="next">
+<video id="coverVideo" playsinline muted preload="metadata" hidden></video><img id="cover" src="assets/creator.png" alt="">
+<div><strong><svg><use href="#clock"/></svg>Up next</strong>
+<h2 id="headline" dir="auto"></h2><p id="when"></p><div id="destinations"></div>
+<button id="review">Review post <span>↗</span></button></div>
+</article>
+<article class="pulse">
+<div class="row"><b>Reach</b><button id="period">7 days ▾</button></div>
+<div class="number"><bdi id="reach"></bdi><small id="trend" dir="ltr"></small></div>
+<div id="graph" dir="ltr"></div>
+<a class="row" href="#insights">View analytics <span>→</span></a>
+</article>
+</section>
+<section id="planner" hidden><div class="row"><button id="prev">← Prev</button><b id="month"></b><button id="next">Next →</button></div><div id="dates"></div></section>
+<section id="library" class="panel">
+<div class="row tools"><h2>Content</h2>
+<label class="search"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="Search posts" placeholder="Search posts"></label>
+<select id="network" aria-label="Accounts"><option value="">All channels</option></select></div>
+<div class="filters">
+<button data-filter="">All</button><button data-filter="scheduled">Scheduled</button><button data-filter="draft">Drafts</button><button data-filter="published">Published</button></div>
+<div id="rows"></div>
+</section>
+<section id="accounts" class="panel" hidden><h2>Studio accounts</h2><p>Connections are simulated on this device. No passwords needed.</p><div id="links"></div></section>
+<section id="insights" class="panel" hidden><h2>Last 7 days</h2><p>Sample performance for past posts.</p><div class="performance"><div id="history"></div><div><div class="number"><bdi id="engagement"></bdi></div><b>Total interactions</b><p id="rate"></p></div></div><div id="stats"></div></section>
+</div></main>
+<dialog id="editor" aria-labelledby="editorTitle">
+<div class="row"><h2 id="editorTitle"></h2><button id="close" aria-label="Close">×</button></div>
+<div class="compose"><div>
+<label>Internal title<input id="subject" maxlength="85"></label>
+<h3>Post to</h3><div id="targets"></div>
+<div id="versions"></div>
+<label><span id="captionLabel"></span><textarea dir="auto" id="text" rows="4" maxlength="280"></textarea></label>
+<button id="applyAll">Copy text to all channels</button>
+<label>Schedule for<input type="datetime-local" id="time"></label></div>
+<div><h3>Preview</h3>
+<div class="preview"><b id="author"></b><img id="image" alt=""><video hidden id="video" playsinline controls></video><p id="caption" dir="auto"></p></div>
+<div id="photos"></div>
+<label id="upload">Choose local media<input type="file" id="file" accept="image/jpeg,image/png,image/webp,video/mp4"></label>
+</div></div>
+<p id="notice" role="status"></p><small>Local demo only. TikTok requires MP4 and uses “Only me” visibility.</small>
+<div class="actions"><button id="draft">Save draft</button><button id="schedule" class="primary">Schedule post</button></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
