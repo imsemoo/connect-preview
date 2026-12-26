@@ -164,7 +164,7 @@ for(const button of all('[data-metric]')){
  };
 }
 
-// Use the approved login's folded-paper facets during the handoff.
+// Fold the post into a plane before opening Orbit.
 const canvas=find('#flight');
 function renderer(){
  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
@@ -230,7 +230,7 @@ function depart(event){
  }
  requestAnimationFrame(animate);
 }
-for(const link of all('a[href^="Connect-Paper"]'))link.addEventListener('click',depart);
+for(const link of all('a[href^="Connect-Orbit-Dark"]'))link.addEventListener('click',depart);
 
 // Local TikTok preview
 const description = find('#description');
