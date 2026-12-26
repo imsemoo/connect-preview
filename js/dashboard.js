@@ -235,7 +235,7 @@ function plot(){
   });
   $('graph').append(labels);
   $('insights').querySelector('h2').textContent=week?t('نتائج آخر ٧ أيام','Last 7 days'):t('نتائج آخر ٣٠ يوم','Last 30 days');
-  const data=week?[['ig',12500,1080],['fb',9000,720],['x',6000,326]]:[['ig',48400,3720],['fb',39200,2901],['x',30200,1284]];
+  const data=week?[['ig',12500,886],['fb',9000,970],['x',6000,270]]:[['ig',48400,3720],['fb',39200,2901],['x',30200,1284]];
   const total=data.reduce((sum,row)=>sum+row[2],0);
   $('engagement').textContent=number(total);
   $('rate').textContent=t('معدل التفاعل حسب الوصول ','Engagement by reach ')+(100*total/values.reduce((a,b)=>a+b,0)).toFixed(2)+'%';
@@ -342,7 +342,6 @@ $('applyAll').onclick=()=>{
 async function edit(existing) {
   if(busy)return;
   if(!state.connected.length){location.hash='accounts';toast(t('اربط حساب تجريبي الأول.','Connect a demo account first.'));return}
-  busy=true;
   post=existing?structuredClone(existing):{id:Date.now(),image:'mug',title:'',texts:{},channels:[state.connected[0]],date:selectedDay?selectedDay+'T18:00':relative(2)};
   if(post.status==='published'){post.id=Date.now();post.date=relative(2)}
   post.channels=post.channels.filter(ch=>state.connected.includes(ch));
@@ -352,6 +351,7 @@ async function edit(existing) {
     return;
   }
   channel=post.channels[0];
+  busy=true;
   upload=post.file?await mediaStore(existing.id).catch(()=>null):null;
   busy=false;
   if(post.file&&!upload){toast(t('الملف المحلي مش موجود.','Local file unavailable.'));return}
