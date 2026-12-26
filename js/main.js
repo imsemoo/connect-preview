@@ -300,3 +300,27 @@ document.addEventListener('keydown',event=>{
 find('.top').addEventListener('focusout',event=>{
   if(!event.relatedTarget?.closest('.top'))closeMenu();
 });
+
+// Assemble each paper cutout once when it enters the reading area.
+if ('IntersectionObserver' in window && !reduced.matches) {
+  const pieces = all('.cutout,.preview .orbit-mark');
+  const origins = [[-58,35,-38],[30,68,24],[75,-20,45],[-34,-57,-22],[40,20,18]];
+  const assemble = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const art = entry.target;
+      assemble.unobserve(art);
+      const parts = [...art.children].filter(part=>part.tagName!=='title');
+      parts.forEach((part,index)=>{
+        const [x,y,r]=origins[index%origins.length];
+        const hinge=part.classList.contains('hinge');
+        move(part,[
+          {opacity:0,transform:hinge?'rotate(-40deg)':'translate('+x+'px,'+y+'px) rotate('+r+'deg) scale(.6)'},
+          {opacity:1,offset:.72,transform:hinge?'rotate(-12deg)':'translate(0,0) rotate('+(-r*.08)+'deg) scale(1.055)'},
+          {opacity:1,transform:'none'}
+        ],hinge?830:640,index*75);
+      });
+    }
+  },{threshold:.32});
+  pieces.forEach(art=>assemble.observe(art));
+}

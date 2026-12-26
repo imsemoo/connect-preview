@@ -228,7 +228,7 @@ footer{justify-content:center;gap:4px 18px}
 html:lang(en) h1{font-size:clamp(36px,4vw,90px);line-height:1.08;letter-spacing:-.045em}
 html:lang(en) h2{line-height:1.14;letter-spacing:-.035em}
 html:lang(en) .print-content p{text-align:start}
-html:lang(en) .login svg,html:lang(en) .hero-actions svg,html:lang(en) .end svg{transform:scaleX(-1)}
+html:lang(en) .login svg,html:lang(en) .hero-actions svg,html:lang(en) .end a svg{transform:scaleX(-1)}
 html:lang(en) .bar b{text-align:end}
 html:lang(en) .bar{grid-template-columns:20px 87px 1fr 58px}
 html:lang(en) .lens{left:auto;right:0}
@@ -318,4 +318,33 @@ html:lang(en) .agenda-intro svg{scale:-1 1}
 .week-art{width:min(72%,280px)}
 .questions{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .questions img{width:39%;margin:0}
+}
+
+/* Cut-paper accents share the Orbit palette. */
+.proof,#results,#workspace{position:relative}
+.cutout,.preview .orbit-mark{stroke:none;fill:none;overflow:visible;pointer-events:none}
+.cutout{position:absolute;width:clamp(85px,10vw,164px);height:auto;filter:drop-shadow(0 5px 0 #1427470e)}
+.cutout>*,.preview .orbit-mark>*{transform-box:fill-box;transform-origin:center}
+.airmail{inset-inline-end:7%;top:34px;rotate:9deg}
+.sparks{inset-inline-start:9%;top:48px;width:clamp(68px,7vw,116px);rotate:-8deg}
+.growth{inset-inline-end:5%;top:8px;rotate:-12deg;width:74px}
+.clapper{top:14px;inset-inline-end:4%;rotate:12deg;width:clamp(76px,9vw,148px)}
+.clapper .hinge{transform-origin:0% 100%}
+.bolt{inset-inline-start:6%;top:10%;rotate:-13deg}
+.seal{inset-inline-end:7%;bottom:8%;rotate:14deg}
+.end .bolt circle{fill:#ffffff20}
+.proof-head{max-width:68%;margin-inline:auto}
+@media(max-width:880px){
+.growth{display:none}
+.clapper{width:66px;top:12px;inset-inline-end:2%}
+.studio h2{max-width:85%}
+.bolt,.seal{top:10%;width:76px}
+}
+@media(max-width:620px){
+.airmail{width:56px;inset-inline-end:1%;top:12px}
+.sparks{width:39px;inset-inline-start:3%;top:20px}
+.proof-head{max-width:100%}
+.proof-head h2{padding-inline:8%;font-size:clamp(22px,6vw,28px)}
+.clapper{width:54px}
+.bolt,.seal{width:52px;top:17%}
 }
