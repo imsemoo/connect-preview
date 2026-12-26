@@ -118,18 +118,37 @@ find('#queue').onclick=()=>{
  deliver();
  move(find('.example'),[{transform:'rotate(0deg)'},{transform:'translateY(-15px) rotate(4deg)'},{transform:'rotate(0deg)'}],620);
 };
+for(const filter of all('[data-status]')){
+  filter.onclick=()=>{
+    const state=filter.dataset.status;
+    for(const tab of all('[data-status]'))tab.setAttribute('aria-pressed',tab===filter);
+    for(const row of all('[data-state]'))row.hidden=state!=='-1'&&row.dataset.state!==state;
+  };
+}
+
 const sample={reach:[12500,9000,6000],actions:[886,970,270]};
+const sum=values=>values.reduce((a,b)=>a+b,0);
+sample.rate=sample.actions.map((value,i)=>value/sample.reach[i]);
+const reports={
+  reach:[localize('مجموع وصول المنصّات','Combined reach'),find('.finding').textContent],
+  actions:[localize('إجمالي التفاعلات','Total interactions'),localize('فيسبوك جاب ٩٧٠ تفاعل، أكتر من إنستجرام بـ٨٤ تفاعل رغم إن وصوله أقل.','Facebook earned 970 interactions, 84 more than Instagram despite reaching fewer people.')],
+  rate:[localize('نسبة التفاعل الإجمالية','Overall engagement rate'),localize('فيسبوك في المقدمة بنسبة ١٠٫٨٪. بنقسم عدد التفاعلات على الوصول لكل منصة.','Facebook leads at 10.8%. Each rate is the number of interactions divided by reach.')]
+};
 for(const button of all('[data-metric]')){
- button.onclick=()=>{
- const values=sample[button.dataset.metric];
- find('#total').textContent=values.reduce((a,b)=>a+b,0).toLocaleString(english ? 'en-US' : 'ar-EG');
- find('#unit').textContent=button.dataset.metric==='reach'?localize('مجموع وصول المنصّات', 'Combined reach'):localize('إجمالي التفاعلات', 'Total interactions');
- for(const control of all('[data-metric]'))control.setAttribute('aria-pressed',String(button===control));
- all('.bar').forEach((bar,i)=>{
- bar.querySelector('b').textContent=values[i].toLocaleString(english ? 'en-US' : 'ar-EG');
- bar.querySelector('i').style.setProperty('--amount',100*values[i]/Math.max(...values)+'%')
- });
- };
+  button.onclick=()=>{
+    const key=button.dataset.metric;
+    const values=sample[key];
+    const percent=key==='rate';
+    const format=new Intl.NumberFormat(english?'en-US':'ar-EG',percent?{style:'percent',maximumFractionDigits:1}:{});
+    find('#total').textContent=format.format(percent?sum(sample.actions)/sum(sample.reach):sum(values));
+    find('#unit').textContent=reports[key][0];
+    find('.finding').textContent=reports[key][1];
+    for(const control of all('[data-metric]'))control.setAttribute('aria-pressed',button===control);
+    all('.bar').forEach((bar,i)=>{
+      bar.querySelector('b').textContent=format.format(values[i]);
+      bar.querySelector('i').style.setProperty('--amount',100*values[i]/Math.max(...values)+'%');
+    });
+  };
 }
 
 // Fold the post into a plane before opening Orbit.
@@ -262,3 +281,22 @@ clip.onchange = () => {
   };
   player.src = URL.createObjectURL(file);
 };
+
+const menuToggle = find('.menu-toggle');
+function closeMenu(){
+  menuToggle.setAttribute('aria-expanded','false');
+}
+menuToggle.onclick=()=>menuToggle.setAttribute('aria-expanded',menuToggle.getAttribute('aria-expanded')!=='true');
+find('#sections').addEventListener('click',closeMenu);
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.top'))closeMenu();
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){
+    closeMenu();
+    menuToggle.focus();
+  }
+});
+find('.top').addEventListener('focusout',event=>{
+  if(!event.relatedTarget?.closest('.top'))closeMenu();
+});

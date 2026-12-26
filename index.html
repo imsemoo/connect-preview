@@ -10,11 +10,12 @@
 <link rel="icon" href="assets/connect-symbol-light.svg">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/style.css?v=publish">
-<script defer src="js/main.js?v=publish"></script>
+<link rel="stylesheet" href="css/style.css?v=navy-desk">
+<script defer src="js/main.js?v=studio2"></script>
 </head>
 <body data-theme="navy" data-mode="light">
 <svg class="symbols" aria-hidden="true">
+<symbol id="tt" viewBox="0 0 24 24"><path stroke-width="3.6" d="M10 11a5 5 0 1 0 4 5V3q1 6 7 6"/></symbol>
 <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.6" r="1" fill="currentColor" stroke="none"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5zM21 3l-7.5 8.3M3 21l7.4-8.4"/></symbol>
 <symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 23v-9h3l.7-4H14V7c0-1 .6-1.7 2-1.7h2V2s-1.6-.3-3.4-.3C11 1.7 9.5 4 9.5 7v3h-3v4h3v9Z"/></symbol>
@@ -26,7 +27,8 @@
 <a class="skip" href="#content">انتقل للمحتوى</a>
 <header class="wrap top" id="home">
 <a href="#home"><img class="logo" src="assets/connect-logo-light.svg" alt="كونكت"></a>
-<nav aria-label="الرئيسية"><a href="#copies">معاينة المنصات</a><a href="#try">الجدولة</a><a href="#results">النتائج</a><a href="#workspace">تيك توك وDEVLO</a><a href="#faq">أسئلة شائعة</a></nav>
+<button class="menu-toggle" aria-controls="sections" aria-expanded="false" aria-label="أقسام الصفحة"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="sections" aria-label="الرئيسية"><a href="#copies">المعاينة</a><a href="#try">الجدولة</a><a href="#week">التقويم</a><a href="#channels">القنوات</a><a href="#results">النتائج</a><a href="#workspace">تيك توك وDEVLO</a><a href="#faq">أسئلة شائعة</a></nav>
 <div class="access"><a class="language" lang="en" hreflang="en" href="en.html">English</a><a class="login" href="Connect-Orbit-Dark.html">تسجيل الدخول <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div></header>
 <main id="content">
@@ -91,7 +93,7 @@
 <small>تجربة محلية ببيانات افتراضية. مفيش أي نشر حقيقي.</small>
 <p role="status" id="feedback"></p>
 </div>
-<div class="preview"><div class="tape" aria-hidden="true"></div>
+<div class="preview"><img class="orbit-mark" src="assets/connect-symbol-dark.svg" width="162" height="134" alt="">
 <div class="example ig">
 <div class="author"><span dir="ltr"><b>ط</b> teen.studio</span><svg aria-hidden="true"><use id="channel" href="#ig"/></svg></div>
 <img src="assets/mug.png" alt="مج خزف مخطط بالأزرق" loading="lazy">
@@ -99,15 +101,45 @@
 </div>
 </div>
 </div></section>
+<section class="agenda wrap" id="week">
+<div class="agenda-intro"><img class="week-art" src="assets/week.webp" width="760" height="506" loading="lazy" alt=""><span class="kicker">أسبوع تجريبي · استوديو طين</span>
+<h2>إيه اتنشر؟ وإيه لسه مستني دوره؟</h2>
+<p>تابع إطلاق التشكيلة من أول صورة في الورشة لحد فتح الطلبات. اختار حالة عشان تعرف إيه اللي محتاج مراجعة.</p>
+<a href="dashboard.html#planner">افتح التقويم التجريبي <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="week-list">
+<div class="week-tabs" role="group" aria-label="حالة النشر">
+<button data-status="-1" aria-pressed="true">الكل <b>٦</b></button>
+<button data-status="0" aria-pressed="false">منشور <b>٢</b></button>
+<button data-status="1" aria-pressed="false">مجدول <b>٢</b></button>
+<button data-status="2" aria-pressed="false">مسودة <b>٢</b></button>
+</div>
+<ul aria-live="polite">
+<li data-state="0"><div>الأحد<small>١٠ صباحًا</small></div><img loading="lazy" src="assets/creator.png" width="50" height="50" alt=""><div>من جوّه ورشة الخزف<small><svg aria-hidden="true"><use href="#ig"/></svg> Instagram</small></div><span>منشور</span></li>
+<li data-state="0"><div>الإثنين<small>٥ مساءً</small></div><img loading="lazy" src="assets/mug.png" width="50" height="50" alt=""><div>قهوة ولا شاي؟<small><svg aria-hidden="true"><use href="#fb"/></svg> Facebook</small></div><span>منشور</span></li>
+<li data-state="1"><div>الثلاثاء<small>٩ صباحًا</small></div><img loading="lazy" src="assets/mug.png" width="50" height="50" alt=""><div>موعد نزول التشكيلة<small><svg aria-hidden="true"><use href="#x"/></svg> X</small></div><span>مجدول</span></li>
+<li data-state="2"><div>الأربعاء<small></small></div><img loading="lazy" src="assets/creator.png" width="50" height="50" alt=""><div>فيديو تلوين المجّات<small><svg aria-hidden="true"><use href="#tt"/></svg> TikTok</small></div><span>مسودة</span></li>
+<li data-state="1"><div>الخميس<small>٦ مساءً</small></div><img loading="lazy" src="assets/mug.png" width="50" height="50" alt=""><div>فتح طلبات المجموعة الجديدة<small><svg aria-hidden="true"><use href="#ig"/></svg> Instagram</small></div><span>مجدول</span></li>
+<li data-state="2"><div>السبت<small></small></div><img loading="lazy" src="assets/creator.png" width="50" height="50" alt=""><div>دعوة لورشة الأسبوع الجاي<small><svg aria-hidden="true"><use href="#fb"/></svg> Facebook</small></div><span>مسودة</span></li>
+</ul></div></section>
 <section id="results"><div class="wrap results">
 <div><span class="kicker">نتائج الحملة التجريبية</span><h2>أي منصة جابت<br>تفاعل أكتر؟</h2>
 <p>بدّل بين الوصول والتفاعلات وقارن أداء النسخ التلاتة.</p><img class="lens" src="assets/lens.png" alt="" width="370" height="370"></div>
 <div class="report">
-<div class="metrics"><button aria-pressed="true" data-metric="reach">الوصول</button><button aria-pressed="false" data-metric="actions">التفاعلات</button></div>
+<div class="metrics"><button aria-pressed="true" data-metric="reach">الوصول</button><button aria-pressed="false" data-metric="actions">التفاعلات</button><button aria-pressed="false" data-metric="rate">نسبة التفاعل</button></div>
 <div class="total"><b id="total">٢٧٬٥٠٠</b><span id="unit">مجموع وصول المنصّات</span></div><div id="chart" aria-live="polite">
 <div class="bar"><svg aria-hidden="true"><use href="#ig"/></svg><span>إنستجرام</span><i style="--amount:100%"></i><b>١٢٬٥٠٠</b></div><div class="bar"><svg aria-hidden="true"><use href="#fb"/></svg><span>فيسبوك</span><i style="--amount:72%"></i><b>٩٬٠٠٠</b></div><div class="bar"><svg aria-hidden="true"><use href="#x"/></svg><span>إكس</span><i style="--amount:48%"></i><b>٦٬٠٠٠</b></div>
-</div><small>أرقام افتراضية للتجربة. ممكن يتكرر نفس الشخص بين المنصات.</small></div></div>
+</div><p class="finding" aria-live="polite">إنستجرام حقق أعلى وصول. قارن التفاعلات عشان تعرف هل نفس المنصة جابت أكبر استجابة.</p><small>أرقام افتراضية للتجربة. ممكن يتكرر نفس الشخص بين المنصات.</small></div></div>
 </section>
+<section id="channels" class="wrap channel-guide">
+<img class="portrait" src="assets/channels.webp" width="1080" height="1350" loading="lazy" alt="صانعة خزف بتصوّر تشكيلتها الجديدة">
+<div><span class="kicker">من حساباتك للجمهور</span>
+<h2>نفس المنتج، إيه اللي يتغيّر من منصة للتانية؟</h2>
+<p>اختار منصة وشوف شكل المنشور في المعاينة التجريبية.</p>
+<a href="#try" data-platform="ig"><svg aria-hidden="true"><use href="#ig"/></svg><div><b>Instagram</b><p>خلّي صورة المج هي أول حاجة تتشاف، وحط تفاصيل التشكيلة تحتها.</p></div><span aria-hidden="true">↙</span></a>
+<a href="#try" data-platform="fb"><svg aria-hidden="true"><use href="#fb"/></svg><div><b>Facebook</b><p>ابدأ بسؤال عن القهوة والشاي وافتح النقاش قبل الصورة.</p></div><span aria-hidden="true">↙</span></a>
+<a href="#try" data-platform="x"><svg aria-hidden="true"><use href="#x"/></svg><div><b>X</b><p>اختصر الإعلان في سطر وراجع قصّ الصورة بالعرض.</p></div><span aria-hidden="true">↙</span></a>
+<a href="#workspace"><svg aria-hidden="true"><use href="#tt"/></svg><div><b>TikTok</b><p>جرّب فيديو من ورشة الخزف وراجع الوصف قبل النشر الخاص من DEVLO.</p></div><span aria-hidden="true">↙</span></a>
+</div></section>
 <section id="workspace" aria-labelledby="clip-title">
 <div class="wrap studio">
 <div>
@@ -128,7 +160,7 @@
 </div>
 <div class="reel">
 <div class="screen">
-<img id="poster" src="assets/mug.png" alt="صورة تجريبية لمج خزف">
+<img id="poster" src="assets/reel.webp" width="760" height="950" loading="lazy" alt="تشكيل الطين على عجلة الخزف">
 <video id="player" controls playsinline hidden aria-label="معاينة الفيديو"></video>
 <div class="overlay"><b dir="ltr">@teen.studio</b><p dir="auto" id="subtitle"></p></div>
 </div>
@@ -144,7 +176,7 @@
 </ol>
 <div class="clip-tools"><a href="https://connect.taktek.co/?page=guide">دليل النشر ↗</a><a href="https://connect.taktek.co/dashboard/">لوحة كونكت الرسمية ↗</a></div>
 </div></section>
-<section id="faq" class="wrap faq"><h2>أسئلة شائعة</h2><div>
+<section id="faq" class="wrap faq"><div class="questions"><h2>أسئلة شائعة</h2><img src="assets/faq.webp" width="760" height="506" loading="lazy" alt=""></div><div>
 <details><summary>مين يقدر ينشر على تيك توك؟</summary><p>المعاينة متاحة لأي حد. النشر محتاج حساب ناشر وصلاحيات، وبيتم من لوحة كونكت أو DEVLO بعد موافقتك. المعاينة هنا مش بتبعت الفيديو.</p></details>
 <details><summary>إزاي أفصل الحساب؟</summary><p>من <a href="https://connect.taktek.co/dashboard/?view=accounts">الحسابات في لوحة كونكت ↗</a> اختار إلغاء الوصول، أو انهي جلسة DEVLO. الجلسة بتنتهي بعد ٢٠ دقيقة. تقدر كمان تلغي الوصول من إعدادات أمان تيك توك.</p></details>
 <details><summary>ينفع أربط نظام نشر تاني؟</summary><p>DEVLO أول نظام متكامل مع كونكت. <a href="mailto:info@taktek.co?subject=TakTek%20Connect%20demo">اطلب عرض تجريبي ↗</a> لمناقشة نظامك وخطوات الموافقة عندك.</p></details>
@@ -152,7 +184,7 @@
 <details><summary>هل الجدولة هنا بتنشر على حساباتي؟</summary><p>الجدولة هنا للتجربة بس. تقدر تجرّب اختيار الموعد من غير ربط أي حساب أو إرسال أي بيانات.</p></details>
 <details><summary>إزاي أجرّب تسجيل الدخول؟</summary><p>افتح شاشة الدخول واضغط على «تسجيل الدخول» بالبيانات التجريبية الجاهزة. ما تستخدمش كلمة مرور حقيقية.</p></details>
 </div></section>
-<section class="end"><img src="assets/connect-symbol-light.svg" alt="" width="80"><h2>خطّط لمنشورات الأسبوع من تقويم واحد</h2><a class="primary" href="Connect-Orbit-Dark.html">جرّب لوحة التحكم <svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
+<section class="end"><img src="assets/connect-symbol-dark.svg" alt="" width="162" height="134"><h2>خطّط لمنشورات الأسبوع من تقويم واحد</h2><a class="primary" href="Connect-Orbit-Dark.html">جرّب لوحة التحكم <svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
 </main>
 <footer class="wrap"><img class="logo" src="assets/connect-logo-light.svg" alt="Connect"><a href="https://taktek.co/">© TakTek</a><a href="https://connect.taktek.co/?page=review">دخول المراجعين</a><a href="https://taktek.co/privacy/">الخصوصية</a><a href="https://taktek.co/terms/">الشروط</a><a href="https://connect.taktek.co/?page=help">الدعم</a><a href="mailto:info@taktek.co?subject=TakTek%20Connect%20demo">اطلب عرض تجريبي</a><a href="#home">العودة للبداية ↑</a></footer>
 <canvas id="flight" aria-hidden="true" hidden></canvas>

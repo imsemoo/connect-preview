@@ -10,11 +10,12 @@
 <link rel="icon" href="assets/connect-symbol-light.svg">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/style.css?v=publish">
-<script defer src="js/main.js?v=publish"></script>
+<link rel="stylesheet" href="css/style.css?v=navy-desk">
+<script defer src="js/main.js?v=studio2"></script>
 </head>
 <body data-theme="navy" data-mode="light">
 <svg class="symbols" aria-hidden="true">
+<symbol id="tt" viewBox="0 0 24 24"><path stroke-width="3.6" d="M10 11a5 5 0 1 0 4 5V3q1 6 7 6"/></symbol>
 <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.6" r="1" fill="currentColor" stroke="none"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M3 3h5l13 18h-5zM21 3l-7.5 8.3M3 21l7.4-8.4"/></symbol>
 <symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 23v-9h3l.7-4H14V7c0-1 .6-1.7 2-1.7h2V2s-1.6-.3-3.4-.3C11 1.7 9.5 4 9.5 7v3h-3v4h3v9Z"/></symbol>
@@ -26,7 +27,8 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="wrap top" id="home">
 <a href="#home"><img class="logo" src="assets/connect-logo-light.svg" alt="Connect"></a>
-<nav aria-label="Main navigation"><a href="#copies">Previews</a><a href="#try">Schedule</a><a href="#results">Results</a><a href="#workspace">TikTok &amp; DEVLO</a><a href="#faq">FAQ</a></nav>
+<button class="menu-toggle" aria-controls="sections" aria-expanded="false" aria-label="Page sections"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="sections" aria-label="Main navigation"><a href="#copies">Previews</a><a href="#try">Schedule</a><a href="#week">Calendar</a><a href="#channels">Channels</a><a href="#results">Results</a><a href="#workspace">TikTok &amp; DEVLO</a><a href="#faq">FAQ</a></nav>
 <div class="access"><a class="language" lang="ar" hreflang="ar" href="index.html">العربية</a><a class="login" href="Connect-Orbit-Dark-en.html">Sign in <svg aria-hidden="true"><use href="#arrow"/></svg></a>
 </div></header>
 <main id="content">
@@ -91,7 +93,7 @@
 <small>Local demo with sample data. Nothing gets published.</small>
 <p role="status" id="feedback"></p>
 </div>
-<div class="preview"><div class="tape" aria-hidden="true"></div>
+<div class="preview"><img class="orbit-mark" src="assets/connect-symbol-dark.svg" width="162" height="134" alt="">
 <div class="example ig">
 <div class="author"><span dir="ltr"><b>T</b> teen.studio</span><svg aria-hidden="true"><use id="channel" href="#ig"/></svg></div>
 <img src="assets/mug.png" alt="Blue striped ceramic mug" loading="lazy">
@@ -99,15 +101,45 @@
 </div>
 </div>
 </div></section>
+<section class="agenda wrap" id="week">
+<div class="agenda-intro"><img class="week-art" src="assets/week.webp" width="760" height="506" loading="lazy" alt=""><span class="kicker">Sample week · Teen Studio</span>
+<h2>What’s live and what’s next?</h2>
+<p>Follow the collection from the first studio photo to opening orders. Filter by status to see what still needs attention.</p>
+<a href="dashboard-en.html#planner">Explore the demo calendar <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+<div class="week-list">
+<div class="week-tabs" role="group" aria-label="Post status">
+<button data-status="-1" aria-pressed="true">All <b>6</b></button>
+<button data-status="0" aria-pressed="false">Published <b>2</b></button>
+<button data-status="1" aria-pressed="false">Scheduled <b>2</b></button>
+<button data-status="2" aria-pressed="false">Draft <b>2</b></button>
+</div>
+<ul aria-live="polite">
+<li data-state="0"><div>Sun<small>10:00 AM</small></div><img loading="lazy" src="assets/creator.png" width="50" height="50" alt=""><div>Inside the pottery studio<small><svg aria-hidden="true"><use href="#ig"/></svg> Instagram</small></div><span>Published</span></li>
+<li data-state="0"><div>Mon<small>5:00 PM</small></div><img loading="lazy" src="assets/mug.png" width="50" height="50" alt=""><div>Coffee or tea?<small><svg aria-hidden="true"><use href="#fb"/></svg> Facebook</small></div><span>Published</span></li>
+<li data-state="1"><div>Tue<small>9:00 AM</small></div><img loading="lazy" src="assets/mug.png" width="50" height="50" alt=""><div>Collection release date<small><svg aria-hidden="true"><use href="#x"/></svg> X</small></div><span>Scheduled</span></li>
+<li data-state="2"><div>Wed<small></small></div><img loading="lazy" src="assets/creator.png" width="50" height="50" alt=""><div>Glazing the mugs<small><svg aria-hidden="true"><use href="#tt"/></svg> TikTok</small></div><span>Draft</span></li>
+<li data-state="1"><div>Thu<small>6:00 PM</small></div><img loading="lazy" src="assets/mug.png" width="50" height="50" alt=""><div>Orders open for the new collection<small><svg aria-hidden="true"><use href="#ig"/></svg> Instagram</small></div><span>Scheduled</span></li>
+<li data-state="2"><div>Sat<small></small></div><img loading="lazy" src="assets/creator.png" width="50" height="50" alt=""><div>Next week’s workshop invitation<small><svg aria-hidden="true"><use href="#fb"/></svg> Facebook</small></div><span>Draft</span></li>
+</ul></div></section>
 <section id="results"><div class="wrap results">
 <div><span class="kicker">Sample campaign results</span><h2>Which post got<br>the most reactions?</h2>
 <p>Compare reach and engagement across platforms.</p><img class="lens" src="assets/lens.png" alt="" width="370" height="370"></div>
 <div class="report">
-<div class="metrics"><button aria-pressed="true" data-metric="reach">Reach</button><button aria-pressed="false" data-metric="actions">Engagement</button></div>
+<div class="metrics"><button aria-pressed="true" data-metric="reach">Reach</button><button aria-pressed="false" data-metric="actions">Engagement</button><button aria-pressed="false" data-metric="rate">Engagement rate</button></div>
 <div class="total"><b id="total">27,500</b><span id="unit">Combined reach</span></div><div id="chart" aria-live="polite">
 <div class="bar"><svg aria-hidden="true"><use href="#ig"/></svg><span>Instagram</span><i style="--amount:100%"></i><b>12,500</b></div><div class="bar"><svg aria-hidden="true"><use href="#fb"/></svg><span>Facebook</span><i style="--amount:72%"></i><b>9,000</b></div><div class="bar"><svg aria-hidden="true"><use href="#x"/></svg><span>X</span><i style="--amount:48%"></i><b>6,000</b></div>
-</div><small>Sample data. The same person may be counted on multiple platforms.</small></div></div>
+</div><p class="finding" aria-live="polite">Instagram reached the most people. Switch to engagement to see if it also got the most responses.</p><small>Sample data. The same person may be counted on multiple platforms.</small></div></div>
 </section>
+<section id="channels" class="wrap channel-guide">
+<img class="portrait" src="assets/channels.webp" width="1080" height="1350" loading="lazy" alt="A ceramic artist filming her new collection">
+<div><span class="kicker">Channel guide</span>
+<h2>What changes from one channel to the next?</h2>
+<p>Pick a channel to try its preview.</p>
+<a href="#try" data-platform="ig"><svg aria-hidden="true"><use href="#ig"/></svg><div><b>Instagram</b><p>Lead with a square photo and put collection details in the caption.</p></div><span aria-hidden="true">↘</span></a>
+<a href="#try" data-platform="fb"><svg aria-hidden="true"><use href="#fb"/></svg><div><b>Facebook</b><p>Ask your audience a question before showing the product.</p></div><span aria-hidden="true">↘</span></a>
+<a href="#try" data-platform="x"><svg aria-hidden="true"><use href="#x"/></svg><div><b>X</b><p>Keep the announcement short and check the landscape crop.</p></div><span aria-hidden="true">↘</span></a>
+<a href="#workspace"><svg aria-hidden="true"><use href="#tt"/></svg><div><b>TikTok</b><p>Preview a workshop video and caption before posting privately via DEVLO.</p></div><span aria-hidden="true">↘</span></a>
+</div></section>
 <section id="workspace" aria-labelledby="clip-title">
 <div class="wrap studio">
 <div>
@@ -128,7 +160,7 @@
 </div>
 <div class="reel">
 <div class="screen">
-<img id="poster" src="assets/mug.png" alt="Sample photo of a ceramic mug">
+<img id="poster" src="assets/reel.webp" width="760" height="950" loading="lazy" alt="A potter shapes clay on a wheel">
 <video id="player" controls playsinline hidden aria-label="Video preview"></video>
 <div class="overlay"><b dir="ltr">@teen.studio</b><p dir="auto" id="subtitle"></p></div>
 </div>
@@ -144,7 +176,7 @@
 </ol>
 <div class="clip-tools"><a href="https://connect.taktek.co/?page=guide">Publishing guide ↗</a><a href="https://connect.taktek.co/dashboard/">Official Connect dashboard ↗</a></div>
 </div></section>
-<section id="faq" class="wrap faq"><h2>FAQ</h2><div>
+<section id="faq" class="wrap faq"><div class="questions"><h2>FAQ</h2><img src="assets/faq.webp" width="760" height="506" loading="lazy" alt=""></div><div>
 <details><summary>Who can post to TikTok?</summary><p>Anyone can preview a video. Publishing requires an authorized account and your approval in Connect or DEVLO. This preview never uploads your video.</p></details>
 <details><summary>How do I disconnect an account?</summary><p>Open <a href="https://connect.taktek.co/dashboard/?view=accounts">Accounts in Connect ↗</a> and choose Revoke access, or end your DEVLO session. Sessions expire after 20 minutes. You can also remove access in TikTok’s security settings.</p></details>
 <details><summary>Can I use another CMS?</summary><p>DEVLO is our first CMS integration. <a href="mailto:info@taktek.co?subject=TakTek%20Connect%20demo">Request a demo ↗</a> to discuss your publishing and approval process.</p></details>
@@ -152,7 +184,7 @@
 <details><summary>Will scheduled posts go live?</summary><p>This is a scheduling demo. You can choose a time without connecting an account or sending any data.</p></details>
 <details><summary>How do I try signing in?</summary><p>Open the sign-in page and select Sign in with the prefilled demo credentials. Never enter your real password.</p></details>
 </div></section>
-<section class="end"><img src="assets/connect-symbol-light.svg" alt="" width="80"><h2>Plan your week in one calendar</h2><a class="primary" href="Connect-Orbit-Dark-en.html">Try the dashboard <svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
+<section class="end"><img src="assets/connect-symbol-dark.svg" alt="" width="162" height="134"><h2>Plan your week in one calendar</h2><a class="primary" href="Connect-Orbit-Dark-en.html">Try the dashboard <svg aria-hidden="true"><use href="#arrow"/></svg></a></section>
 </main>
 <footer class="wrap"><img class="logo" src="assets/connect-logo-light.svg" alt="Connect"><a href="https://taktek.co/">© TakTek</a><a href="https://connect.taktek.co/?page=review">Reviewer sign-in</a><a href="https://taktek.co/privacy/">Privacy</a><a href="https://taktek.co/terms/">Terms</a><a href="https://connect.taktek.co/?page=help">Support</a><a href="mailto:info@taktek.co?subject=TakTek%20Connect%20demo">Request a demo</a><a href="#home">Back to top ↑</a></footer>
 <canvas id="flight" aria-hidden="true" hidden></canvas>
