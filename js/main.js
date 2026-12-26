@@ -4,19 +4,107 @@ const find = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-const copy = find('#copy');
-const feedback = find('#feedback');
-const sheets=all('.print');
-const defaults=Object.fromEntries(sheets.map(sheet=>[sheet.dataset.platform,sheet.querySelector('p').textContent]));
-
-const drafts = {...defaults};
-let current = 'ig';
-
 function move(node,frames,duration=470,delay=0){
  if(reduced.matches||!node.animate)return;
  node.getAnimations().forEach(a=>a.cancel());
  return node.animate(frames,{duration,delay,easing:'cubic-bezier(.2,.7,.18,1)',fill:'backwards'});
 }
+// Run once, the first time an element is properly in view.
+function onEnter(node,run){
+  if(!('IntersectionObserver' in window)||reduced.matches)return;
+  const watcher=new IntersectionObserver(([entry])=>{
+    if(!entry.isIntersecting)return;
+    watcher.disconnect();run();
+  },{threshold:.3});
+  watcher.observe(node);
+}
+
+// Sample posts, one per kind of work. Each lists [Instagram, Facebook, X].
+const stories = {
+  news:{images:['coast-umbrella','coast-taxi','coast-beacon'],
+    alts:localize(['شاب بشمسية برتقالية على الكورنيش','تاكسي على طريق الكورنيش بعد المطر','فنار على الساحل وقت الشروق'],['A man with an orange umbrella by the sea','A taxi on the wet Corniche','A lighthouse at sunrise']),
+    note:localize('الخبر بيتغيّر بسرعة: سطر مباشر لإكس، وسؤال يفتح النقاش على فيسبوك، ومعلومة تتشاف في ثانية على إنستجرام.','News moves fast: a straight line for X, a question that starts the thread on Facebook, and one fact people catch at a glance on Instagram.'),
+    posts:localize(['خد الشمسية معاك بكرة. أمطار خفيفة على الساحل من الصبح.','المطر هيأثر على طريقك بكرة؟ احكيلنا بتتحرك الساعة كام.','الساحل: أمطار خفيفة بكرة من ٧ الصبح، والحرارة ١٨.'],['Take an umbrella tomorrow. Light rain on the coast from early morning.','Will the rain change your commute tomorrow? Tell us when you head out.','Coast: light rain tomorrow from 7 AM, high of 18°C.'])},
+  brand:{images:['zest','zest-glass','zest-ice'],
+    alts:localize(['علبة زيست بين نصفي برتقالة','زيست مع كوباية عصير بالثلج','زيست وسط التلج وشرايح البرتقال'],['A Zest can between two orange halves','Zest served in a glass over ice','Zest nestled in ice and orange slices']),
+    note:localize('حملة واحدة بنبرة مختلفة لكل جمهور، والنسخ التلاتة بتنزل في نفس الميعاد.','One campaign, a different tone for each audience, and all three versions go out together.'),
+    posts:localize(['طعم البرتقال في كل رشفة. زيست الجديدة نزلت.','ساقعة ولا متلّجة؟ قولنا بتشربها إزاي.','برتقال. تلج. زيست.'],['A sip of sunshine in every can. The new Zest is here.','Chilled or over ice? Tell us how you drink yours.','Orange. Ice. Zest.'])},
+  creator:{images:['mug','creator','studio-light'],
+    alts:localize(['مج خزف مخطط بالأزرق','صانع الخزف بيصوّر المج بالموبايل','حامل الموبايل والمج جنب شباك الورشة'],['A handmade blue-striped mug','A potter filming his mug','A phone tripod and the mug by the studio window']),
+    note:localize('يوم تصوير واحد يطلّع كذا منشور: لقطة لإنستجرام، وحكاية لفيسبوك، ومعلومة سريعة لإكس.','One day of filming makes several posts: a shot for Instagram, a story for Facebook and a quick tip for X.'),
+    posts:localize(['يوم كامل في الورشة، من أول حتة طين لآخر كوباية.','سألتوني بصوّر لوحدي إزاي. دي كل المعدات اللي على الترابيزة.','حامل موبايل وشباك بيدخّل شمس. دي كل الإضاءة.'],['A full day in the studio, from the first piece of clay to the last mug.','You asked how I film alone. Everything I use is on this table.','A phone stand and a sunny window. That’s the whole setup.'])}
+};
+const digits = new Intl.NumberFormat(english?'en-US':'ar-EG');
+
+// Opening demo: type, adapt, schedule, track. The markup already shows the last step.
+const demo = find('.demo');
+let draftText = localize('تشكيلة الخزف الجديدة وصلت، وكل مجّ معمول بالإيد.','Our new ceramics collection is here, and every mug is handmade.');
+const sheets = all('.demo .print');
+const phases = [3600,3000,2400,4200];
+let phase=3, playing=!reduced.matches, started=false, demoVisible=false, demoTimer, typing;
+const fillSheets = text => sheets.forEach(sheet=>sheet.querySelector('p').textContent=text??drafts[sheet.dataset.platform]);
+function showPhase(next){
+  phase=next;
+  clearInterval(typing);
+  demo.dataset.phase=phase;
+  for(const step of all('[data-phase-to]')){
+    if(Number(step.dataset.phaseTo)===phase)step.setAttribute('aria-current','step');
+    else step.removeAttribute('aria-current');
+  }
+  if(phase>0)fillSheets();
+  else if(!playing)fillSheets(draftText);
+  else{
+    const words=draftText.split(' ');
+    let shown=0;
+    fillSheets('');
+    typing=setInterval(()=>{
+      fillSheets(words.slice(0,++shown).join(' '));
+      if(shown===words.length)clearInterval(typing);
+    },260);
+  }
+}
+function countUp(node,end,duration,format=digits){
+  const start=performance.now();
+  const token=node.countToken=Symbol();
+  (function tick(now){
+    if(node.countToken!==token)return;
+    const t=Math.min(1,(now-start)/duration);
+    node.textContent=format.format(end>1?Math.round(end*(1-(1-t)**3)):end*(1-(1-t)**3));
+    if(t<1)requestAnimationFrame(tick);
+  })(start);
+}
+function runDemo(){
+  clearTimeout(demoTimer);
+  if(!playing||!demoVisible||document.hidden)return;
+  demoTimer=setTimeout(()=>{
+    showPhase((phase+1)%4);
+    runDemo();
+  },phases[phase]);
+}
+for(const step of all('[data-phase-to]'))step.onclick=()=>{
+  started=true;
+  playing=false;
+  clearTimeout(demoTimer);
+  showPhase(Number(step.dataset.phaseTo));
+};
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+  demoVisible=entry.isIntersecting;
+  if(demoVisible&&playing&&!started){started=true;showPhase(0)}
+  runDemo();
+},{threshold:.25}).observe(find('.demo .spread'));
+document.addEventListener('visibilitychange',runDemo);
+
+// Editor
+const copy = find('#copy');
+const feedback = find('#feedback');
+const defaults={ig:copy.value,
+  fb:localize('كل مجّ في التشكيلة الجديدة معمول بإيدينا. بتحبوا تشربوا فيه قهوة ولا شاي؟','Each mug in our new collection is handmade. What would you pour first, coffee or tea?'),
+  x:localize('خطوط زرقا وقهوة مظبوطة. تشكيلة الخزف الجديدة وصلت.','Blue stripes. Fresh coffee. Our new ceramics collection just dropped.')};
+const tips={ig:find('#tip').textContent,
+  fb:localize('ابدأ بسؤال يفتح النقاش قبل الصورة.','Ask your audience a question before showing the product.'),
+  x:localize('اختصر الإعلان في سطر، وراجع قصّ الصورة بالعرض.','Keep the announcement short and check the landscape crop.')};
+const drafts = {...defaults};
+let current = 'ig';
 function preview(){
  find('#caption').textContent=drafts[current];
  find('#count').textContent=copy.value.length+' / 280';
@@ -27,29 +115,22 @@ function selectPlatform(id){
  feedback.textContent='';
  all('[data-edit]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.edit===id)));
  copy.value=drafts[id];
+ find('#tip').textContent=tips[id];
  find('.example').className='example '+id;
  find('#channel').setAttribute('href','#'+id);
  preview();
- move(find('.example'),[{transform:'rotate(5deg) translateY(12px)',opacity:.6},{transform:'rotate(0deg)',opacity:1}]);
+ move(find('.example'),[{transform:'rotate(4deg) translateY(12px)',opacity:.6},{transform:'none',opacity:1}]);
 }
-all('[data-platform],[data-edit]').forEach(button=>button.addEventListener('click',()=>selectPlatform(button.dataset.platform||button.dataset.edit)));
-
-function syncSheets(){
- for(const sheet of sheets)sheet.querySelector('p').textContent=drafts[sheet.dataset.platform];
-}
-function spread(){
- sheets.forEach((sheet,i)=>move(sheet,[
- {transform:'translate('+((i-1)*64)+'%, 32px) rotate('+((i-1)*12)+'deg) scale(.82)',opacity:.12},
- {transform:'none',opacity:1}
- ],760,110*i));
-}
+all('[data-edit]').forEach(button=>button.addEventListener('click',()=>selectPlatform(button.dataset.edit)));
+for(const sheet of sheets)sheet.addEventListener('click',()=>selectPlatform(sheet.dataset.platform));
 const imageInput=find('#photo');
-const pictures=all('.print img,.example img');
+const pictures=all('.demo .print img,.example img,.mine img,.dock img');
 let temporary;
 function replaceImage(url){
  if(temporary)URL.revokeObjectURL(temporary);
  temporary=url;
- for(const picture of pictures){picture.src=url||'assets/mug.png';picture.alt=url?localize('صورة المنشور المختارة', 'Selected post image'):localize('مج خزف مخطط بالأزرق', 'Blue striped ceramic mug')}
+ for(const picture of pictures)picture.src=url||'assets/mug.webp';
+ find('.example img').alt=url?localize('صورة المنشور المختارة', 'Selected post image'):localize('مج خزف مخطط بالأزرق', 'Blue striped ceramic mug');
  feedback.textContent='';
 }
 find('#choose').onclick=()=>imageInput.click();
@@ -65,32 +146,44 @@ imageInput.onchange=async()=>{
  catch{URL.revokeObjectURL(url);feedback.dataset.error='true';feedback.textContent=localize('الصورة مش مقروءة. جرّب صورة تانية.', 'This image could not be read. Try another one.')}
 };
 find('#reset-image').onclick=()=>replaceImage(null);
-move(find('h1'),[{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],530);
-move(find('.hero-actions .primary'),[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],520,170);
-if('IntersectionObserver' in window){
- const reveal=new IntersectionObserver(entries=>{
- for(const entry of entries)if(entry.isIntersecting){
- if(entry.target.matches('.spread'))spread();
- else move(entry.target,[{opacity:0,translate:'0 45px',rotate:'-8deg'},{opacity:1,translate:'0 0',rotate:'0deg'}],720);
- reveal.unobserve(entry.target)
- }
- },{threshold:.12});
- reveal.observe(find('.spread'));reveal.observe(find('.lens'));
-}
 preview();
 function changeDraft(){
- drafts[current]=copy.value;syncSheets();
+ drafts[current]=copy.value;
  feedback.textContent='';
  preview();
+ if(phase>0)fillSheets();
 }
 copy.addEventListener('input',changeDraft);
 find('#restore').onclick=()=>{copy.value=defaults[current];changeDraft();copy.focus()};
 find('#time').onchange=()=>feedback.textContent='';
+
+// A post typed in the hero plays through the three cards below it.
+find('.starter').onsubmit=event=>{
+ event.preventDefault();
+ const text=find('#first-post').value.trim();
+ if(text){
+ draftText=text;
+ for(const id in drafts)drafts[id]=text;
+ copy.value=text;
+ feedback.textContent='';
+ preview();
+ }
+ started=true;
+ playing=!reduced.matches;
+ showPhase(playing?0:1);
+ runDemo();
+ find('#copies').scrollIntoView();
+ find('#first-status').textContent=text?localize('منشورك ظهر على إنستجرام وفيسبوك وإكس.','Your post now shows on Instagram, Facebook and X.'):localize('ده مثال جاهز على التلات منصات.','Here is a ready example on all three platforms.');
+};
+
+// Scheduling moves the visitor's post into the week below.
+const mine=find('#mine');
+let queued=false;
 function deliver(){
  if(reduced.matches||!Element.prototype.animate)return;
  const start=find('#queue').getBoundingClientRect();
+ const end=find('.dock img').getBoundingClientRect();
  all('[data-edit]').forEach((button,i)=>{
- const end=button.getBoundingClientRect();
  const stamp=button.querySelector('svg').cloneNode(true);
  stamp.classList.add('delivery');
  stamp.style.left=start.left+start.width/2-22+'px';
@@ -100,7 +193,7 @@ function deliver(){
  const y=end.top+end.height/2-start.top-start.height/2;
  const flight=move(stamp,[
  {transform:'scale(.15)',opacity:0},
- {transform:'translate('+x*1.6+'px,'+y*.52+'px) scale(1.12)',opacity:1,offset:.52},
+ {transform:'translate('+(x*.4+(i-1)*70)+'px,'+(y*.4-90)+'px) scale(1.12)',opacity:1,offset:.5},
  {transform:'translate('+x+'px,'+y+'px) scale(.42)',opacity:0}
  ],860,i*100);
  flight.onfinish=flight.oncancel=()=>stamp.remove();
@@ -114,42 +207,84 @@ find('#queue').onclick=()=>{
  feedback.textContent=localize('اكتب نص النسخة دي قبل الجدولة.', 'Add text to this post before scheduling.');
  copy.focus();return;
  }
- feedback.textContent=localize('تمت الجدولة التجريبية للنسخ الثلاث · ', 'Demo scheduled for all three posts · ')+find('#time').value;
- deliver();
- move(find('.example'),[{transform:'rotate(0deg)'},{transform:'translateY(-15px) rotate(4deg)'},{transform:'rotate(0deg)'}],620);
+ const time=find('#time');
+ const label=time.selectedOptions[0].textContent;
+ const link=document.createElement('a');
+ link.href='#week';
+ link.textContent=localize('شوفه في الأسبوع','See it in the week');
+ feedback.replaceChildren(localize('اتجدول تجريبيًا: ','Demo scheduled: ')+label+' · ',link);
+ all('.days>li')[time.value].append(mine);
+ mine.dataset.state='scheduled';
+ mine.querySelector('time').textContent=label.split(/[،,]\s*/)[1];
+ mine.querySelector('em').textContent=localize('مجدول','Scheduled');
+ queued=true;
+ filterWeek();markSection();deliver();
 };
-for(const filter of all('[data-status]')){
-  filter.onclick=()=>{
-    const state=filter.dataset.status;
-    for(const tab of all('[data-status]'))tab.setAttribute('aria-pressed',tab===filter);
-    for(const row of all('[data-state]'))row.hidden=state!=='-1'&&row.dataset.state!==state;
-  };
+let weekFilter='';
+function filterWeek(){
+  for(const tab of all('[data-status]'))tab.setAttribute('aria-pressed',String(tab.dataset.status===weekFilter));
+  for(const slot of all('.slot'))slot.classList.toggle('dim',Boolean(weekFilter)&&slot.dataset.state!==weekFilter);
 }
+for(const tab of all('[data-status]'))tab.onclick=()=>{weekFilter=tab.dataset.status;filterWeek()};
+onEnter(find('.days'),()=>all('.slot').forEach((slot,i)=>move(slot,[{opacity:0,transform:'translateY(-46px) rotate('+(i%2?4:-4)+'deg)'},{opacity:1,transform:'none'}],620,i*70)));
+onEnter(find('.checks'),()=>all('.checks svg').forEach((tick,i)=>move(tick,[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.2)',offset:.7},{opacity:1,transform:'none'}],480,250+i*380)));
 
+// Results
 const sample={reach:[12500,9000,6000],actions:[886,970,270]};
 const sum=values=>values.reduce((a,b)=>a+b,0);
 sample.rate=sample.actions.map((value,i)=>value/sample.reach[i]);
 const reports={
-  reach:[localize('مجموع وصول المنصّات','Combined reach'),find('.finding').textContent],
-  actions:[localize('إجمالي التفاعلات','Total interactions'),localize('فيسبوك جاب ٩٧٠ تفاعل، أكتر من إنستجرام بـ٨٤ تفاعل رغم إن وصوله أقل.','Facebook earned 970 interactions, 84 more than Instagram despite reaching fewer people.')],
+  reach:[find('#unit').textContent,find('.finding').textContent],
+  actions:[localize('إجمالي التفاعلات','Total interactions'),localize('فيسبوك جاب ٩٧٠ تفاعل، أكتر من إنستجرام بـ٨٤ تفاعل رغم إن وصوله أقل. السؤال اللي في أول المنشور فرق.','Facebook earned 970 interactions, 84 more than Instagram despite reaching fewer people. Opening with a question made the difference.')],
   rate:[localize('نسبة التفاعل الإجمالية','Overall engagement rate'),localize('فيسبوك في المقدمة بنسبة ١٠٫٨٪. بنقسم عدد التفاعلات على الوصول لكل منصة.','Facebook leads at 10.8%. Each rate is the number of interactions divided by reach.')]
 };
-for(const button of all('[data-metric]')){
-  button.onclick=()=>{
-    const key=button.dataset.metric;
-    const values=sample[key];
-    const percent=key==='rate';
-    const format=new Intl.NumberFormat(english?'en-US':'ar-EG',percent?{style:'percent',maximumFractionDigits:1}:{});
-    find('#total').textContent=format.format(percent?sum(sample.actions)/sum(sample.reach):sum(values));
-    find('#unit').textContent=reports[key][0];
-    find('.finding').textContent=reports[key][1];
-    for(const control of all('[data-metric]'))control.setAttribute('aria-pressed',button===control);
-    all('.bar').forEach((bar,i)=>{
-      bar.querySelector('b').textContent=format.format(values[i]);
-      bar.querySelector('i').style.setProperty('--amount',100*values[i]/Math.max(...values)+'%');
-    });
-  };
+function report(key,duration=0){
+  const values=sample[key];
+  const percent=key==='rate';
+  const format=new Intl.NumberFormat(english?'en-US':'ar-EG',percent?{style:'percent',maximumFractionDigits:1}:{});
+  countUp(find('#total'),percent?sum(sample.actions)/sum(sample.reach):sum(values),duration,format);
+  find('#unit').textContent=reports[key][0];
+  if(find('.finding').textContent!==reports[key][1])find('.finding').textContent=reports[key][1];
+  for(const control of all('[data-metric]'))control.setAttribute('aria-pressed',String(control.dataset.metric===key));
+  all('.bar').forEach((bar,i)=>{
+    bar.querySelector('b').textContent=format.format(values[i]);
+    bar.querySelector('i').style.setProperty('--amount',100*values[i]/Math.max(...values)+'%');
+  });
 }
+for(const control of all('[data-metric]'))control.onclick=()=>report(control.dataset.metric,reduced.matches?0:500);
+onEnter(find('#chart'),()=>{
+  all('.bar i').forEach(bar=>{bar.style.setProperty('--amount','0%');bar.getBoundingClientRect()});
+  report('reach',1100);
+});
+
+// Use cases
+const cases=all('[data-case]');
+function showCase(tab){
+  const item=stories[tab.dataset.case];
+  for(const other of cases){
+    other.setAttribute('aria-selected',String(other===tab));
+    other.tabIndex=other===tab?0:-1;
+  }
+  find('#case').setAttribute('aria-labelledby',tab.id);
+  find('.case-note').textContent=item.note;
+  all('.cases .print').forEach((sheet,i)=>{
+    sheet.querySelector('p').textContent=item.posts[i];
+    const image=sheet.querySelector('img');
+    image.alt=item.alts[i];
+    image.src='assets/'+item.images[i]+'.webp';
+    move(sheet,[{transform:'translate('+((i-1)*-34)+'%,24px) rotate('+((1-i)*7)+'deg)',opacity:.2},{transform:'none',opacity:1}],620,i*70);
+  });
+}
+cases.forEach((tab,i)=>{
+  tab.onclick=()=>showCase(tab);
+  tab.onkeydown=event=>{
+    const step={ArrowRight:1,ArrowLeft:-1}[event.key];
+    if(!step)return;
+    event.preventDefault();
+    const next=cases.at((i+(english?step:-step)+cases.length)%cases.length);
+    next.focus();showCase(next);
+  };
+});
 
 // Fold the post into a plane before opening Orbit.
 const canvas=find('#flight');
@@ -180,7 +315,7 @@ const colors=[[255,163,67],[255,121,28],[179,58,6],[20,39,71],[237,73,4]];
 const mix=(a,b,t)=>a+(b-a)*t;
 function depart(event){
  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||reduced.matches)return;
- const source=event.currentTarget.closest('.end') ? find('.end img') : find('.hero-actions .primary');
+ const source=event.currentTarget.matches('.primary') ? event.currentTarget : find('.hero-actions a');
  const box=source.getBoundingClientRect();
  if(box.top<0||box.bottom>innerHeight)return;
  render ||= renderer();
@@ -282,45 +417,79 @@ clip.onchange = () => {
   player.src = URL.createObjectURL(file);
 };
 
-const menuToggle = find('.menu-toggle');
-function closeMenu(){
-  menuToggle.setAttribute('aria-expanded','false');
-}
-menuToggle.onclick=()=>menuToggle.setAttribute('aria-expanded',menuToggle.getAttribute('aria-expanded')!=='true');
-find('#sections').addEventListener('click',closeMenu);
-document.addEventListener('click',event=>{
-  if(!event.target.closest('.top'))closeMenu();
+// Masthead: one panel open at a time, and a marker for the section in view.
+const masthead = find('.masthead');
+const toggles = all('.menu-toggle,.product-toggle');
+const closePanels = () => toggles.forEach(toggle => toggle.setAttribute('aria-expanded','false'));
+for (const toggle of toggles) toggle.onclick = () => {
+  const open = toggle.getAttribute('aria-expanded') !== 'true';
+  closePanels();
+  toggle.setAttribute('aria-expanded', open);
+};
+find('#sections').addEventListener('click', event => {
+  if (event.target.closest('a')) closePanels();
 });
-document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){
-    closeMenu();
-    menuToggle.focus();
-  }
+document.addEventListener('click', event => {
+  if (!event.target.closest('.masthead')) closePanels();
 });
-find('.top').addEventListener('focusout',event=>{
-  if(!event.relatedTarget?.closest('.top'))closeMenu();
+document.addEventListener('keydown', event => {
+  const open = toggles.find(toggle => toggle.getAttribute('aria-expanded') === 'true');
+  if (event.key !== 'Escape' || !open) return;
+  closePanels();
+  open.focus();
+});
+masthead.addEventListener('focusout', event => {
+  if (event.relatedTarget && !masthead.contains(event.relatedTarget)) closePanels();
 });
 
-// Assemble each paper cutout once when it enters the reading area.
-if ('IntersectionObserver' in window && !reduced.matches) {
-  const pieces = all('.cutout,.preview .orbit-mark');
-  const origins = [[-58,35,-38],[30,68,24],[75,-20,45],[-34,-57,-22],[40,20,18]];
-  const assemble = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const art = entry.target;
-      assemble.unobserve(art);
-      const parts = [...art.children].filter(part=>part.tagName!=='title');
-      parts.forEach((part,index)=>{
-        const [x,y,r]=origins[index%origins.length];
-        const hinge=part.classList.contains('hinge');
-        move(part,[
-          {opacity:0,transform:hinge?'rotate(-40deg)':'translate('+x+'px,'+y+'px) rotate('+r+'deg) scale(.6)'},
-          {opacity:1,offset:.72,transform:hinge?'rotate(-12deg)':'translate(0,0) rotate('+(-r*.08)+'deg) scale(1.055)'},
-          {opacity:1,transform:'none'}
-        ],hinge?830:640,index*75);
-      });
-    }
-  },{threshold:.32});
-  pieces.forEach(art=>assemble.observe(art));
+const sectionLinks = all('#sections a[href^="#"]');
+const productToggle = find('.product-toggle');
+const marker = find('.marker');
+const steps = all('.dock a');
+function markJourney(hash) {
+  const at = steps.findIndex(step => step.hash === hash);
+  if (at < 0) return;
+  steps.forEach((step, i) => {
+    step.parentElement.classList.toggle('done', i <= at);
+    if (i === at) step.setAttribute('aria-current','step');
+    else step.removeAttribute('aria-current');
+  });
+  find('#dock-status').textContent = [
+    queued ? localize('مجدول','Scheduled') : localize('مسودة','Draft'),
+    queued ? localize('مجدول','Scheduled') : localize('مستني الجدولة','Ready to schedule'),
+    localize('مستني موافقتك','Awaiting approval'),
+    localize('اتنشر','Published')
+  ][at];
 }
+function markSection() {
+  masthead.classList.toggle('scrolled', scrollY > 8);
+  const line = innerHeight * .4;
+  const link = sectionLinks.findLast(item => find(item.hash).getBoundingClientRect().top <= line);
+  const inView = link && find('.end').getBoundingClientRect().top > line ? link : null;
+  for (const item of sectionLinks) {
+    if (item === inView) item.setAttribute('aria-current','location');
+    else item.removeAttribute('aria-current');
+  }
+  markJourney(inView?.hash);
+  const inProduct = Boolean(inView?.closest('.product'));
+  productToggle.classList.toggle('current', inProduct);
+  marker.classList.toggle('on', Boolean(inView));
+  if (!inView) return;
+  const box = (inProduct ? productToggle : inView).getBoundingClientRect();
+  marker.style.setProperty('--x', box.left + box.width / 2 + 'px');
+}
+addEventListener('scroll', markSection, {passive:true});
+addEventListener('resize', markSection);
+document.fonts?.ready.then(markSection);
+markSection();
+
+// Assemble each paper cutout once when it enters the reading area.
+const origins = [[-58,35,-38],[30,68,24],[75,-20,45],[-34,-57,-22],[40,20,18]];
+for(const art of all('.cutout,.relay-art'))onEnter(art,()=>[...art.children].forEach((part,i)=>{
+  const [x,y,r]=origins[i%origins.length];
+  move(part,[
+    {opacity:0,transform:'translate('+x+'px,'+y+'px) rotate('+r+'deg) scale(.6)'},
+    {opacity:1,offset:.72,transform:'rotate('+(-r*.08)+'deg) scale(1.055)'},
+    {opacity:1,transform:'none'}
+  ],640,i*75);
+}));
