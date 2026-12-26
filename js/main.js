@@ -7,8 +7,8 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const copy = find('#copy');
 const feedback = find('#feedback');
 const sheets=all('.print');
-const examples=Object.fromEntries(sheets.map(sheet=>[sheet.dataset.platform,sheet.querySelector('p').textContent]));
-const defaults={...examples};
+const defaults=Object.fromEntries(sheets.map(sheet=>[sheet.dataset.platform,sheet.querySelector('p').textContent]));
+
 const drafts = {...defaults};
 let current = 'ig';
 
@@ -33,21 +33,9 @@ function selectPlatform(id){
  move(find('.example'),[{transform:'rotate(5deg) translateY(12px)',opacity:.6},{transform:'rotate(0deg)',opacity:1}]);
 }
 all('[data-platform],[data-edit]').forEach(button=>button.addEventListener('click',()=>selectPlatform(button.dataset.platform||button.dataset.edit)));
-const idea=find('#idea');
+
 function syncSheets(){
  for(const sheet of sheets)sheet.querySelector('p').textContent=drafts[sheet.dataset.platform];
-}
-function startCampaign(custom){
- for(const id of Object.keys(defaults)){
- defaults[id]=custom||examples[id];
- drafts[id]=defaults[id];
- }
- if(!temporary)for(const picture of pictures)picture.hidden=Boolean(custom);
- selectPlatform('ig');
- copy.value=drafts.ig;
- feedback.textContent='';
- preview();
- syncSheets();
 }
 function spread(){
  sheets.forEach((sheet,i)=>move(sheet,[
@@ -55,33 +43,13 @@ function spread(){
  {transform:'none',opacity:1}
  ],760,110*i));
 }
-find('.first-draft').onsubmit=event=>{
- event.preventDefault();
- const value=idea.value.trim();
- if(!value){idea.focus();idea.setCustomValidity(localize('اكتب نص المنشور أو اختار المثال الجاهز.', 'Write a post or try the sample.'));idea.reportValidity();return}
- startCampaign(value);
- const finish=()=>{
- find('.spread').scrollLeft=0;
- find('#copies').scrollIntoView();
- spread();
- sheets[0].focus({preventScroll:true});
- };
- const dash=move(find('.dispatch'),[
- {opacity:0,strokeDasharray:'0 1200',strokeDashoffset:0},
- {opacity:1,strokeDasharray:'148 1200',strokeDashoffset:-395},
- {opacity:0,strokeDasharray:'5 1200',strokeDashoffset:-960}
- ],480);
- if(dash)dash.onfinish=finish;else finish();
-};
-idea.oninput=()=>idea.setCustomValidity('');
-find('.sample').onclick=()=>{idea.value='';idea.setCustomValidity('');startCampaign('');spread()};
 const imageInput=find('#photo');
 const pictures=all('.print img,.example img');
 let temporary;
 function replaceImage(url){
  if(temporary)URL.revokeObjectURL(temporary);
  temporary=url;
- for(const picture of pictures){picture.hidden=false;picture.src=url||'assets/mug.png';picture.alt=url?localize('صورة المنشور المختارة', 'Selected post image'):localize('مج خزف مخطط بالأزرق', 'Blue striped ceramic mug')}
+ for(const picture of pictures){picture.src=url||'assets/mug.png';picture.alt=url?localize('صورة المنشور المختارة', 'Selected post image'):localize('مج خزف مخطط بالأزرق', 'Blue striped ceramic mug')}
  feedback.textContent='';
 }
 find('#choose').onclick=()=>imageInput.click();
@@ -98,7 +66,7 @@ imageInput.onchange=async()=>{
 };
 find('#reset-image').onclick=()=>replaceImage(null);
 move(find('h1'),[{opacity:0,translate:'0 20px'},{opacity:1,translate:'0 0'}],530);
-move(find('.first-draft'),[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],520,170);
+move(find('.hero-actions .primary'),[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],520,170);
 if('IntersectionObserver' in window){
  const reveal=new IntersectionObserver(entries=>{
  for(const entry of entries)if(entry.isIntersecting){
@@ -193,7 +161,7 @@ const colors=[[255,163,67],[255,121,28],[179,58,6],[20,39,71],[237,73,4]];
 const mix=(a,b,t)=>a+(b-a)*t;
 function depart(event){
  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||reduced.matches)return;
- const source=event.currentTarget.closest('.end') ? find('.end img') : find('.first-draft');
+ const source=event.currentTarget.closest('.end') ? find('.end img') : find('.hero-actions .primary');
  const box=source.getBoundingClientRect();
  if(box.top<0||box.bottom>innerHeight)return;
  render ||= renderer();
