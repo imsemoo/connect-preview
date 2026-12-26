@@ -6,20 +6,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Connect · لوحة التحكم</title>
 <link rel="icon" href="assets/connect-symbol-light.svg">
-<link rel="stylesheet" href="css/fonts.css">
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="css/dashboard.css">
-<script defer src="js/dashboard.js?v=editfix"></script>
+<link rel="stylesheet" href="css/fonts.css?v=studio1">
+<link rel="stylesheet" href="css/tokens.css?v=studio1">
+<link rel="stylesheet" href="css/dashboard.css?v=studio1">
+<script defer src="js/dashboard.js?v=studio1"></script>
+<script defer src="js/overview.js?v=studio1"></script>
 <body data-theme="navy" data-mode="light">
 <svg hidden aria-hidden="true" class="symbols">
-<symbol id="home" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3zM10 20v-6h4v6"/></symbol>
-<symbol id="posts" viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="17" rx="2"/><path d="M9 8h7M9 12h7M9 16h4"/></symbol>
-<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h2m4 0h2"/></symbol>
-<symbol id="chart" viewBox="0 0 24 24"><path d="M4 19v-6m7 6V5m7 14V9"/></symbol>
-<symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4q7 4 0 8m2 3q4 1 4 6"/></symbol>
-<symbol id="exit" viewBox="0 0 24 24"><path d="M11 4H4v16h7m-2-8h12m-5-5 5 5-5 5"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V16a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4Z"/><circle class="dot" cx="12" cy="14" r="2.8"/></symbol>
+<symbol id="content" viewBox="0 0 24 24"><path d="M20 10.5V8a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v11l3.2-3H11M8 9h8M8 12.5h4.5"/><circle class="dot" cx="17.5" cy="16.5" r="3.6"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4ZM4 9.5h16M8.5 2.8v2.6M15.5 2.8v2.6"/><circle class="dot" cx="15.2" cy="15" r="2.7"/></symbol>
+<symbol id="results" viewBox="0 0 24 24"><path d="M4 4v12a4 4 0 0 0 4 4h12M8.5 15l3.2-4 3 2.4 2.4-3"/><circle class="dot" cx="18.6" cy="8.4" r="2.9"/></symbol>
+<symbol id="person" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.6"/><path d="M3 20v-.5A6.5 6.5 0 0 1 9.5 13H11"/><circle class="dot" cx="17" cy="16.5" r="3.6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z"/><circle class="dot" cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M13 19.2 12 20 4.6 12.8a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9a4.6 4.6 0 0 1 7.3 5.3"/><circle class="dot" cx="17.4" cy="16.8" r="3.2"/></symbol>
+<symbol id="gauge" viewBox="0 0 24 24"><path d="M4.2 17.5a9 9 0 1 1 15.6 0M12 14l3.6-5"/><circle class="dot" cx="12" cy="14.6" r="2.9"/></symbol>
+<symbol id="ring" viewBox="0 0 24 24"><path d="M13 4.2A6 6 0 0 0 6 10v3.5L4.3 17h15.4L18 13.5V12M9.8 20h4.4"/><circle class="dot" cx="17.6" cy="6.6" r="3"/></symbol>
+<symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="exit" viewBox="0 0 24 24"><path d="M11 4H8a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h3M10 12h11M17 8l4 4-4 4"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c5 5 5 12 0 17M12 3.5c-5 5-5 12 0 17"/></symbol>
+<symbol id="panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="4"/><path d="M9.5 4.5v15"/></symbol>
+<symbol id="updown" viewBox="0 0 24 24"><path d="m8 9 4-4 4 4M8 15l4 4 4-4"/></symbol>
+<symbol id="rise" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+<symbol id="fall" viewBox="0 0 24 24"><path d="m7 7 10 10M17 9v8H9"/></symbol>
 <symbol id="tt" viewBox="0 0 24 24"><path stroke-width="3.6" d="M10 11a5 5 0 1 0 4 5V3q1 6 7 6"/></symbol>
-<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
@@ -28,43 +38,62 @@
 <symbol id="fb" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 23v-9h3l.7-4H14V7c0-1 .6-1.7 2-1.7h2V2s-1.6-.3-3.4-.3C11 1.7 9.5 4 9.5 7v3h-3v4h3v9Z"/></symbol>
 </svg>
 <aside>
-<a class="brand" href="#overview"><img src="assets/connect-logo-light.svg" alt="Connect"></a>
-<nav>
-<a href="#overview"><svg><use href="#home"/></svg>نظرة عامة</a>
-<a href="#library"><svg><use href="#posts"/></svg>المنشورات</a>
-<a href="#planner"><svg><use href="#calendar"/></svg>تقويم النشر</a>
-<a href="#insights"><svg><use href="#chart"/></svg>التحليلات</a>
-<a href="#accounts"><svg><use href="#users"/></svg>الحسابات</a>
+<div class="brand"><a href="#overview" aria-label="Connect"><img class="logo" src="assets/connect-logo-dark.svg" width="142" height="30" alt=""><img class="mark" src="assets/connect-symbol-dark.svg" width="40" height="33" alt=""></a>
+<button id="rail"><svg aria-hidden="true"><use href="#panel"/></svg></button></div>
+<nav aria-label="القائمة الرئيسية">
+<a href="#overview" title="نظرة عامة"><svg aria-hidden="true"><use href="#home"/></svg><span>نظرة عامة</span></a>
+<a href="#library" title="المنشورات"><svg aria-hidden="true"><use href="#content"/></svg><span>المنشورات</span><b id="postCount"></b></a>
+<a href="#planner" title="تقويم النشر"><svg aria-hidden="true"><use href="#calendar"/></svg><span>تقويم النشر</span></a>
+<a href="#insights" title="التحليلات"><svg aria-hidden="true"><use href="#results"/></svg><span>التحليلات</span></a>
+<a href="#accounts" title="الحسابات"><svg aria-hidden="true"><use href="#person"/></svg><span>الحسابات</span></a>
 </nav>
 <h3>القنوات</h3><div id="channels"></div>
-<a class="logout" href="Connect-Orbit-Dark.html"><svg><use href="#exit"/></svg>تسجيل الخروج</a>
+<button id="me" popovertarget="account"><img src="assets/creator.webp" width="38" height="38" alt=""><span><b dir="ltr">Teen Studio</b><small>مساحة تجريبية</small></span><svg aria-hidden="true"><use href="#updown"/></svg></button>
 </aside>
+<div id="account" class="menu" popover>
+<a href="#accounts"><svg aria-hidden="true"><use href="#person"/></svg>الحسابات المرتبطة</a>
+<a id="lang" href="dashboard-en.html" lang="en"><svg aria-hidden="true"><use href="#globe"/></svg>English</a>
+<a href="Connect-Orbit-Dark.html"><svg aria-hidden="true"><use href="#exit"/></svg>تسجيل الخروج</a>
+</div>
 <button id="shade" hidden aria-label="إغلاق"></button>
 <main>
-<header><button id="toggle" aria-label="القائمة" aria-expanded="false"><svg><use href="#menu"/></svg></button>
-<bdi class="studio"><i>T</i> Teen Studio</bdi><small>تجريبي</small>
-<a id="lang" href="dashboard-en.html">English</a>
-<a class="avatar" href="#accounts" aria-label="الحسابات"><img src="assets/creator.png?v=potter" alt=""></a></header>
+<header><button id="toggle" aria-label="القائمة" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+<div class="where"><h1 tabindex="-1">نظرة عامة</h1><span id="today"></span></div>
+<button id="find" aria-label="دور على منشور أو صفحة"><svg aria-hidden="true"><use href="#search"/></svg><span>دور على منشور أو صفحة</span><kbd dir="ltr">Ctrl K</kbd></button>
+<button id="bell" popovertarget="alerts"><svg aria-hidden="true"><use href="#ring"/></svg><b id="alertCount" hidden></b></button>
+<button id="create" class="primary"><svg aria-hidden="true"><use href="#plus"/></svg><span>منشور جديد</span></button></header>
+<div id="alerts" class="menu" popover><h2>محتاج منك</h2><div id="alertList"></div></div>
 <div class="page">
-<div class="title"><div><h1 tabindex="-1">نظرة عامة</h1><div id="today"></div></div>
-<button id="create" class="primary"><svg><use href="#plus"/></svg>منشور جديد</button></div>
-<noscript>فعّل JavaScript لتجربة لوحة التحكم.</noscript>
-<section id="overview" class="feature">
-<article class="next">
-<video id="coverVideo" playsinline muted preload="metadata" hidden></video><img id="cover" src="assets/creator.png?v=potter" alt="">
-<div><strong><svg><use href="#clock"/></svg>المنشور القادم</strong>
-<h2 id="headline" dir="auto"></h2><p id="when"></p><div id="destinations"></div>
-<button id="review">مراجعة المنشور <span>↖</span></button></div>
-</article>
-<article class="pulse">
-<div class="row"><b>الوصول</b><button id="period">٧ أيام ▾</button></div>
-<div class="number"><bdi id="reach"></bdi><small id="trend" dir="ltr"></small></div>
-<div id="graph" dir="ltr"></div>
-<a class="row" href="#insights">تحليل الأداء <span>←</span></a>
-</article>
+<noscript>فعل JavaScript لتجربة لوحة التحكم.</noscript>
+<section id="launch" data-on="overview">
+<div class="copy"><p id="when"><svg aria-hidden="true"><use href="#timer"/></svg><b>المنشور الجاي <span id="countdown"></span></b><span id="moment"></span></p>
+<h2 id="headline" dir="auto"></h2><p id="blurb" dir="auto"></p>
+<div class="ways"><button id="review"></button><a href="#planner">افتح التقويم</a></div></div>
+<div class="flow"><svg id="strands" viewBox="0 0 460 210" aria-hidden="true"></svg>
+<div class="shot"><img id="cover" src="assets/creator.webp" alt=""><video id="coverVideo" playsinline muted preload="metadata" hidden></video></div>
+<img class="hub" src="assets/connect-app-icon-navy.svg" alt=""><div id="destinations"></div>
+<img class="art" src="assets/week.webp" width="760" height="506" alt=""></div>
 </section>
-<section id="planner" hidden><div class="row"><button id="prev">→ السابق</button><b id="month"></b><button id="next">التالي ←</button></div><div id="dates"></div></section>
-<section id="library" class="panel">
+<div class="results" data-on="overview insights">
+<section id="performance" class="panel">
+<div class="row"><h2>الأداء <small>بيانات توضيحية</small></h2>
+<select id="scope" aria-label="القناة"><option value="">كل القنوات</option></select>
+<div id="period" role="group" aria-label="الفترة"><button data-days="7">٧ أيام</button><button data-days="30">٣٠ يوم</button></div></div>
+<div id="metrics"></div>
+<div id="graph" dir="ltr" role="img" tabindex="0"><svg aria-hidden="true"></svg><div id="tip" dir="rtl" hidden></div></div>
+<div id="numbers" hidden></div>
+<div class="row key"><span class="now">الفترة دي</span><span class="before">الفترة اللي قبلها</span><button id="asTable">عرض كجدول</button></div>
+</section>
+<section id="split" class="panel"><h2></h2><ul id="shares"></ul><p id="finding"></p></section>
+</div>
+<section id="week" class="panel" data-on="overview"><div class="row"><h2>الأيام الجاية</h2><span id="weekSummary"></span><a href="#planner">افتح التقويم</a></div><ol id="days" tabindex="0" aria-label="منشورات الأيام الجاية"></ol></section>
+<section id="best" class="panel" data-on="overview insights">
+<div class="copy"><h2>أحسن وقت للنشر</h2><strong id="bestTime"></strong><p>الوقت ده بيجيب أعلى تفاعل للمنشور الواحد. بيانات توضيحية.</p><button id="useTime"></button></div>
+<img src="assets/lens.webp" width="560" height="560" loading="lazy" alt="">
+<div><div id="heat"></div><p class="scale"><span>تفاعل أقل</span><i data-heat="0"></i><i data-heat="1"></i><i data-heat="2"></i><i data-heat="3"></i><i data-heat="4"></i><span>أكتر</span></p></div>
+</section>
+<section id="planner" data-on="planner" hidden><div class="row"><button id="prev">→ السابق</button><b id="month"></b><button id="next">التالي ←</button></div><div id="dates"></div></section>
+<section id="library" class="panel" data-on="library planner" hidden>
 <div class="row tools"><h2>المحتوى</h2>
 <label class="search"><svg><use href="#search"/></svg><input type="search" id="query" aria-label="بحث عن منشور" placeholder="بحث عن منشور"></label>
 <select id="network" aria-label="الحسابات"><option value="">كل القنوات</option></select></div>
@@ -72,9 +101,9 @@
 <button data-filter="">الكل</button><button data-filter="scheduled">مجدول</button><button data-filter="draft">مسودات</button><button data-filter="published">منشور</button></div>
 <div id="rows"></div>
 </section>
-<section id="accounts" class="panel" hidden><h2>حسابات الاستوديو</h2><p>الربط هنا محاكاة محلية. مش محتاج كلمة مرور.</p><div id="links"></div></section>
-<section id="insights" class="panel" hidden><h2>نتائج آخر ٧ أيام</h2><p>بيانات توضيحية للمنشورات السابقة.</p><div class="performance"><div id="history"></div><div><div class="number"><bdi id="engagement"></bdi></div><b>إجمالي التفاعلات</b><p id="rate"></p></div></div><div id="stats"></div></section>
+<section id="accounts" class="panel" data-on="accounts" hidden><h2>حسابات الاستوديو</h2><p>الربط هنا محاكاة محلية. مش محتاج كلمة مرور.</p><div id="links"></div></section>
 </div></main>
+<dialog id="palette" aria-label="بحث سريع"><label><svg aria-hidden="true"><use href="#search"/></svg><input id="ask" type="search" autocomplete="off" placeholder="دور على منشور أو صفحة" aria-label="دور على منشور أو صفحة"></label><div id="answers"></div></dialog>
 <dialog id="editor" aria-labelledby="editorTitle">
 <div class="row"><h2 id="editorTitle"></h2><button id="close" aria-label="إغلاق">×</button></div>
 <div class="compose"><div>

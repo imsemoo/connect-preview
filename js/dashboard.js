@@ -6,8 +6,8 @@ const fmt = (date,options) => new Date(date).toLocaleString(locale,options);
 const number = n => n.toLocaleString(locale);
 const names = {ig:'Instagram',fb:'Facebook',x:'X',tt:'TikTok'};
 const states = {draft:t('مسودة','Draft'),scheduled:t('مجدول','Scheduled'),published:t('منشور','Published')};
-const media = ['creator','mug','zest'];
-const asset = key => key === 'creator' ? 'assets/creator.png?v=potter' : 'assets/'+key+'.png';
+const media = ['creator','mug','zest','studio-light','zest-glass','zest-ice'];
+const asset = key => 'assets/'+key+'.webp';
 function el(tag, text, cls) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
@@ -31,32 +31,43 @@ function badge(channel) {
 function localDate(d) {
   return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);
 }
-function relative(hours) {
+function relative(hours,at) {
   const d = new Date(Date.now()+hours*3600000);
-  d.setMinutes(30);
+  if (at) d.setHours(at,0,0,0); else d.setMinutes(30);
   return localDate(d);
 }
-function initial() {
-  const posts = [
-    [2,'creator',['ig','fb'],'من جوّه الاستوديو','Inside the studio','شوفوا إزاي بنشكّل كل قطعة بإيدينا.','Watch us shape each piece by hand.'],
-    [6,'mug',['ig','x'],'تشكيلة الخزف الجديدة','New ceramics','خطوط زرقا وقهوة مظبوطة.','Blue stripes and freshly brewed coffee.'],
-    [29,'zest',['fb','x','ig'],'حملة الصيف','Summer launch','طعم البرتقال في كل رشفة.','A sip of sunshine in every can.'],
-    [48,'mug',['ig'],'ورشة نهاية الأسبوع','Weekend workshop','جرّبوا عجلة الخزف معانا.','Try the pottery wheel with us.'],
-    [-25,'creator',['fb','ig'],'يوم مع صانع الخزف','Meet the maker','دي حكاية أول مج عملناه.','The story of our first mug.'],
-    [-55,'zest',['x'],'جلسة تصوير','Product shoot','لقطات من آخر جلسة تصوير.','Behind the scenes at our latest shoot.']
-  ].map(([hours,image,channels,ar,eng,caption,copy],id)=>({
-    id,image,channels,title:[ar,eng],base:[caption,copy],texts:{},date:relative(hours),
-    status:hours<0?'published':hours===48?'draft':'scheduled'
-  }));
-  return {posts,connected:['ig','fb','x']};
+// Demo posts: hours from now, optional fixed hour, media, channels, then bilingual title and caption.
+const samples = [
+  [2,0,'creator',['ig','fb'],'من جوه الاستوديو','Inside the studio','شوفوا إزاي بنشكل كل قطعة بإيدينا.','Watch us shape each piece by hand.'],
+  [6,0,'mug',['ig','x'],'تشكيلة الخزف الجديدة','New ceramics','خطوط زرقا وقهوة مظبوطة.','Blue stripes and freshly brewed coffee.'],
+  [29,18,'zest',['fb','x','ig'],'حملة الصيف','Summer launch','طعم البرتقال في كل رشفة.','A sip of sunshine in every can.'],
+  [50,17,'mug',['ig'],'ورشة نهاية الأسبوع','Weekend workshop','جربوا عجلة الخزف معانا.','Try the pottery wheel with us.'],
+  [-25,0,'creator',['fb','ig'],'يوم مع صانع الخزف','Meet the maker','دي حكاية أول مج عملناه.','The story of our first mug.'],
+  [-55,0,'zest',['x'],'جلسة تصوير','Product shoot','لقطات من آخر جلسة تصوير.','Behind the scenes at our latest shoot.'],
+  [77,19,'zest-glass',['ig','fb'],'زيست على العصاري','Zest at sunset','كوباية ساقعة وشمس العصر.','A cold glass and late sun.'],
+  [101,12,'studio-light',['ig'],'نور الاستوديو','Studio light','كده بنجهز الإضاءة قبل التصوير.','How we set the light before a shoot.'],
+  [150,20,'zest-ice',['x','fb'],'ساقعة على الآخر','Ice cold','ساقعة ولا متلجة؟','Chilled or on ice?']
+];
+const sampleDraft = 3;
+function sample(id) {
+  const [hours,at,image,channels,ar,eng,caption,copy] = samples[id];
+  return {id,image,channels:[...channels],title:[ar,eng],base:[caption,copy],texts:{},date:relative(hours,at),
+    status:hours<0?'published':id===sampleDraft?'draft':'scheduled'};
 }
+const initial = () => ({posts:samples.map((_,id)=>sample(id)),connected:['ig','fb','x'],samples:samples.length});
 const storageKey = 'connect.studio.v1';
 let state;
 try {state = JSON.parse(localStorage.getItem(storageKey))} catch {}
 state ||= initial();
-// Refresh the bilingual demo title without touching edits or personal drafts.
-const makerPost = state.posts.find(post => post.id === 4 && Array.isArray(post.title) && post.title[1] === 'Meet the maker');
-if (makerPost) makerPost.title[0] = 'يوم مع صانع الخزف';
+// Keep the demo current: add new samples once, and move untouched samples forward when their time passes.
+for (let id=state.samples??6; id<samples.length; id++) state.posts.push(sample(id));
+state.samples = samples.length;
+for (const post of state.posts) {
+  if (!samples[post.id] || !Array.isArray(post.title) || post.status === 'published') continue;
+  const fresh = sample(post.id);
+  post.title = fresh.title;
+  if (new Date(post.date) <= new Date()) post.date = fresh.date;
+}
 function persist() {
   try {localStorage.setItem(storageKey,JSON.stringify(state));return true}
   catch {return false}
@@ -72,7 +83,7 @@ function toast(message) {
 const titleOf = post => Array.isArray(post.title) ? post.title[Number(en)] : post.title;
 const textOf = (post,ch) => post.texts[ch] ?? post.base?.[Number(en)] ?? '';
 const when = post => fmt(post.date,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-let filter='', selectedDay='', month=new Date(), current, period=7;
+let filter='', selectedDay='', month=new Date(), current, wantedNetwork='';
 month.setDate(1);
 const tabs = [...document.querySelectorAll('nav a')];
 const sections = tabs.map(a=>a.hash.slice(1));
@@ -91,27 +102,29 @@ $('shade').onclick=()=>{setMenu(false);$('toggle').focus()};
 window.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&!$('shade').hidden) $('shade').click();
 });
+for(const link of $('account').querySelectorAll('a')) link.addEventListener('click',()=>$('account').hidePopover());
 matchMedia('(max-width:930px)').onchange=()=>setMenu(false);
 function route() {
   setMenu(false);
   current=sections.includes(location.hash.slice(1))?location.hash.slice(1):'overview';
-  for(const section of sections) $(section).hidden=section!==current && !(['overview','planner'].includes(current)&&section==='library');
+  for(const block of document.querySelectorAll('[data-on]')) block.hidden=!block.dataset.on.split(' ').includes(current);
   for(const link of tabs) {
     if(link.hash==='#'+current) {
       link.setAttribute('aria-current','page');
-      document.querySelector('h1').textContent=link.textContent;
+      document.querySelector('h1').textContent=link.querySelector('span').textContent;
     } else link.removeAttribute('aria-current');
   }
   $('lang').hash=current;
-  $(current==='insights'?'history':'overview').append(document.querySelector('.pulse'));
-  $('network').value=$('query').value=filter=selectedDay='';
+  $('query').value=filter=selectedDay='';
+  $('network').value=wantedNetwork;
+  wantedNetwork='';
   render();
   window.scrollTo(0,0);
 }
 window.onhashchange=route;
 for(const link of document.querySelectorAll('aside a[href^="#"]')) link.onclick=()=>{if(location.hash===link.hash)route()};
 function render() {
-  const scheduled=state.posts.filter(p=>p.status==='scheduled').sort((a,b)=>a.date.localeCompare(b.date));
+  const scheduled=state.posts.filter(p=>p.status==='scheduled'&&new Date(p.date)>new Date()).sort((a,b)=>a.date.localeCompare(b.date));
   const next=scheduled[0];
   const cover=$('cover');
   cover.dataset.post=next?.id??'';
@@ -128,14 +141,11 @@ function render() {
       movie.hidden=false;
     }
   }).catch(()=>{});
-  $('headline').textContent=next?titleOf(next):t('مفيش منشورات مجدولة','Nothing scheduled');
-  $('when').textContent=next?when(next):'';
-  $('destinations').replaceChildren(...(next?.channels||[]).map(badge));
-  $('review').firstChild.textContent=next?t('مراجعة المنشور ','Review post '):t('منشور جديد ','New post ');
   $('review').onclick=()=>edit(next);
   accounts();
   calendar();
   list();
+  renderOverview(next);
 }
 function list() {
   for(const tab of filters) tab.setAttribute('aria-pressed',tab.dataset.filter===filter);
@@ -198,8 +208,13 @@ function accounts() {
   $('links').replaceChildren();
   for(const [ch,name] of Object.entries(names)){
     const active=state.connected.includes(ch);
-    const shortcut=button('',()=>{if(current==='accounts')route();else location.hash='accounts'});
-    shortcut.append(badge(ch),name);
+    const shortcut=button('',()=>{
+      const target=active?'library':'accounts';
+      wantedNetwork=active?ch:'';
+      if(current===target)route();else location.hash=target;
+    });
+    shortcut.append(badge(ch),el('span',name));
+    shortcut.title=name+(active?'':t(' · غير مرتبط',' · Not connected'));
     shortcut.classList.toggle('off',!active);
     $('channels').append(shortcut);
     const row=el('div',null,'platform');
@@ -217,39 +232,6 @@ function accounts() {
     $('links').append(row);
   }
 }
-function plot(){
-  const week=period===7;
-  const values=week?[1300,4000,2500,4800,3800,5100,6000]:[12800,16200,12400,18400,15300,21500,21200];
-  $('reach').textContent=number(values.reduce((sum,n)=>sum+n,0));
-  $('trend').textContent=week?'↗ 18.6%':'↗ 24.2%';
-  $('period').textContent=number(period)+t(week?' أيام':' يوم',' days')+' ▾';
-  const y=values.map(v=>91-v/Math.max(...values)*80);
-  let path='M0 '+y[0];
-  for(let i=1;i<7;i++)path+=' C'+(i*50-25)+' '+y[i-1]+' '+(i*50-25)+' '+y[i]+' '+i*50+' '+y[i];
-  $('graph').innerHTML='<svg viewBox="0 0 300 95" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#ff872e" stop-opacity=".38"/><stop offset="1" stop-color="#ff872e" stop-opacity="0"/></linearGradient></defs><path d="M0 20H300M0 50H300M0 80H300" stroke="#eee" stroke-dasharray="3 5"/><path fill="url(#wash)" d="'+path+'V95H0Z"/><path class="line" pathLength="1" d="'+path+'" stroke="#f26b0c" stroke-width="3"/><circle cx="300" cy="'+y[6]+'" r="4" fill="#ff791c"/></svg>';
-  const labels=el('div');
-  values.forEach((v,i)=>{
-    const date=new Date();date.setDate(date.getDate()-Math.round((6-i)*(period-1)/6));
-    const label=el('span',fmt(date,week?{weekday:'short'}:{day:'numeric',month:'numeric'}));
-    label.title=number(v);labels.append(label);
-  });
-  $('graph').append(labels);
-  $('insights').querySelector('h2').textContent=week?t('نتائج آخر ٧ أيام','Last 7 days'):t('نتائج آخر ٣٠ يوم','Last 30 days');
-  const data=week?[['ig',12500,886],['fb',9000,970],['x',6000,270]]:[['ig',48400,3720],['fb',39200,2901],['x',30200,1284]];
-  const total=data.reduce((sum,row)=>sum+row[2],0);
-  $('engagement').textContent=number(total);
-  $('rate').textContent=t('معدل التفاعل حسب الوصول ','Engagement by reach ')+(100*total/values.reduce((a,b)=>a+b,0)).toFixed(2)+'%';
-  $('stats').replaceChildren();
-  for(const [ch,reach,actions] of data){
-    const row=el('div',null,'platform'),meter=el('meter');
-    meter.max=data[0][1];meter.value=reach;
-    row.append(badge(ch),el('b',names[ch]),meter,el('span',t('الوصول ','Reach ')+number(reach)),el('span',t('التفاعلات ','Interactions ')+number(actions)));
-    $('stats').append(row);
-  }
-}
-$('period').onclick=()=>{period=period===7?30:7;plot()};
-plot();
-
 // User media stays in the browser. Store blobs separately from the post index.
 function mediaStore(id, value) {
   return new Promise((resolve,reject)=>{
@@ -292,7 +274,7 @@ for(const key of media){
     $('file').value='';previewMedia();
   });
   const img=el('img');img.src=asset(key);
-  img.alt={creator:t('الاستوديو','Studio'),mug:t('الخزف','Ceramics'),zest:t('برتقال','Orange')}[key];
+  img.alt={creator:t('صانع الخزف','Potter'),mug:t('الخزف','Ceramics'),zest:t('برتقال','Orange'),'studio-light':t('الاستوديو','Studio'),'zest-glass':t('كوباية زيست','Zest glass'),'zest-ice':t('زيست على التلج','Zest on ice')}[key];
   pick.dataset.key=key;pick.append(img);$('photos').append(pick);
 }
 $('file').onchange=()=>{
@@ -339,10 +321,11 @@ $('applyAll').onclick=()=>{
   for(const ch of post.channels)post.texts[ch]=$('text').value;
   $('notice').textContent=t('تم نسخ النص.','Caption applied.');
 };
-async function edit(existing) {
+async function edit(existing,at) {
   if(busy)return;
   if(!state.connected.length){location.hash='accounts';toast(t('اربط حساب تجريبي الأول.','Connect a demo account first.'));return}
-  post=existing?structuredClone(existing):{id:Date.now(),image:'mug',title:'',texts:{},channels:[state.connected[0]],date:selectedDay?selectedDay+'T18:00':relative(2)};
+  post=existing?structuredClone(existing):{id:Date.now(),image:'mug',title:'',texts:{},channels:[state.connected[0]],date:at||(selectedDay?selectedDay+'T18:00':relative(2))};
+  if(!existing&&new Date(post.date)<=new Date())post.date=relative(2);
   if(post.status==='published'){post.id=Date.now();post.date=relative(2)}
   post.channels=post.channels.filter(ch=>state.connected.includes(ch));
   if(!post.channels.length){
@@ -408,5 +391,5 @@ window.addEventListener('pageshow',event=>{
     route();
   }
 });
-route();
+window.addEventListener('DOMContentLoaded',route);
 
