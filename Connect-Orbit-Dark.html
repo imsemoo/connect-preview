@@ -191,7 +191,7 @@ canvas,.rings{position:absolute;inset:0;width:100%;height:100%;pointer-events:no
 .art{width:70%;transform:translateY(-5%) rotate(-10deg);position:relative}
 .art>svg{width:100%;height:auto;overflow:visible}
 .art path,.art circle{transform-origin:center;transform-box:fill-box}
-.art circle{fill:#142747}
+.art circle{fill:#fff}
 .replay{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff50;position:absolute;left:24px;top:24px;color:white;display:grid;place-items:center}
 .replay:hover{background:#ffffff1c}
 .replay:focus-visible{outline-color:white}
@@ -225,12 +225,12 @@ input{border:1px solid #d8dce3;background:#fff;height:57px;border-radius:13px}
 .action{color:white;background:#142747;border:0;min-height:58px;justify-content:space-between;padding-inline:22px;margin-top:30px}
 .action svg{color:#ff913d;width:28px;height:28px}
 .action:hover{background:#213e68}
-.stage{background:#512640;color:#fff7ed;min-height:680px}
-.replay{top:36px;left:36px;color:#ffae71;background:#ffffff0d;border-color:#ffbb8d88}.replay:focus-visible{outline-color:#ba3903}
-.art{width:24%;position:absolute;top:43%;left:46%;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 28px #b852001e);z-index:2}
+.stage{background:#142747;color:#ffffff;min-height:680px}
+.replay{top:36px;left:36px;color:#ffae71;background:#ffffff0d;border-color:#ffffff60}.replay:focus-visible{outline-color:#ffae71}
+.art{width:24%;position:absolute;top:43%;left:46%;transform:translate(-50%,-50%);filter:drop-shadow(0 14px 28px #08193042);z-index:2}
 .caption{bottom:7%;display:block;font-weight:800;font-size:clamp(28px,min(3.15vw,5vh),64px);line-height:1.32;text-align:right;right:9%;left:auto}
-.caption span{color:#ffa45e}
-.caption small{display:block;color:#ffe1d2;font-size:16px;font-weight:500;margin-top:14px}
+.caption span{color:#ff974d}
+.caption small{display:block;color:#d9e3f5;font-size:16px;font-weight:500;margin-top:14px}
 .network{position:absolute;inset:0;pointer-events:none}
 .channel{position:absolute;display:grid;place-items:center;width:clamp(46px,4.5vw,84px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#fff;border:1px solid #ffd3b7;box-shadow:0 0 0 7px #ffb8781e,0 8px 24px #b14c0017;transition:background .35s}
 .channel svg{filter:brightness(.24) sepia(1) saturate(6) hue-rotate(337deg);width:48%;height:auto}
@@ -401,7 +401,7 @@ function setupField(){
  power=.08+.27*hash(n*91.)+.09*sin(time*2.+layer*500.);
  color=vec3(.03,.42,.78);spark=step(.97,hash(layer*43.+n));packet=0.;
  }
- light=vec3(color.b*1.27,color.g*.95,.14)*max(.02,power+spark*.45)*smoothstep(.068,.153,length((pos-hub)*vec2(1.,1.2)));
+ light=vec3(color.b*1.42,color.g*.92,.095)*max(.02,power+spark*.45)*smoothstep(.068,.153,length((pos-hub)*vec2(1.,1.2)));
  gl_PointSize=scale*(1.85+.45*depth+packet*1.6+spark*3.2+energy*.5);
  gl_Position=vec4(pos.x*2.-1.,1.-pos.y*2.,0.,1.);
  }`);
@@ -417,7 +417,7 @@ function setupField(){
  const loc=gl.getAttribLocation(program,'seed');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,3,gl.FLOAT,false,0,0);
  const uniform=name=>gl.getUniformLocation(program,name);
  const time=uniform('time'),energy=uniform('energy'),scale=uniform('scale'),pointer=uniform('pointer');
- gl.clearColor(0.3176,0.1490,0.2510,1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);
+ gl.clearColor(20/255,39/255,71/255,1);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_COLOR);
  let frame,started=0,last=0,beat=-3000,px=0,py=0,x=0,y=0;
  function draw(now){
   started+=Math.max(0,Math.min(50,now-last));last=now;const elapsed=reduce.matches?0:started/1000;

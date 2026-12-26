@@ -8,4 +8,4 @@ Use only the prefilled demo sign-in. Accounts, publishing and analytics are simu
 
 Static HTML, CSS, JavaScript and local assets. Serve this directory over HTTP to share browser storage between languages. No build step.
 
-[Orbit plum](https://imsemoo.github.io/connect-preview/Connect-Orbit-Dark.html) · [Orbit light](https://imsemoo.github.io/connect-preview/versions/Connect-Orbit.html)
+[Orbit navy](https://imsemoo.github.io/connect-preview/Connect-Orbit-Dark.html) · [Orbit light](https://imsemoo.github.io/connect-preview/versions/Connect-Orbit.html)
