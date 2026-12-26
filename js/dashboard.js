@@ -7,7 +7,7 @@ const number = n => n.toLocaleString(locale);
 const names = {ig:'Instagram',fb:'Facebook',x:'X',tt:'TikTok'};
 const states = {draft:t('مسودة','Draft'),scheduled:t('مجدول','Scheduled'),published:t('منشور','Published')};
 const media = ['creator','mug','zest'];
-const asset = key => 'assets/'+key+'.png';
+const asset = key => key === 'creator' ? 'assets/creator.png?v=potter' : 'assets/'+key+'.png';
 function el(tag, text, cls) {
   const node = document.createElement(tag);
   if (text != null) node.textContent = text;
@@ -42,7 +42,7 @@ function initial() {
     [6,'mug',['ig','x'],'تشكيلة الخزف الجديدة','New ceramics','خطوط زرقا وقهوة مظبوطة.','Blue stripes and freshly brewed coffee.'],
     [29,'zest',['fb','x','ig'],'حملة الصيف','Summer launch','طعم البرتقال في كل رشفة.','A sip of sunshine in every can.'],
     [48,'mug',['ig'],'ورشة نهاية الأسبوع','Weekend workshop','جرّبوا عجلة الخزف معانا.','Try the pottery wheel with us.'],
-    [-25,'creator',['fb','ig'],'يوم مع صانعة الخزف','Meet the maker','دي حكاية أول مج عملناه.','The story of our first mug.'],
+    [-25,'creator',['fb','ig'],'يوم مع صانع الخزف','Meet the maker','دي حكاية أول مج عملناه.','The story of our first mug.'],
     [-55,'zest',['x'],'جلسة تصوير','Product shoot','لقطات من آخر جلسة تصوير.','Behind the scenes at our latest shoot.']
   ].map(([hours,image,channels,ar,eng,caption,copy],id)=>({
     id,image,channels,title:[ar,eng],base:[caption,copy],texts:{},date:relative(hours),
@@ -54,6 +54,9 @@ const storageKey = 'connect.studio.v1';
 let state;
 try {state = JSON.parse(localStorage.getItem(storageKey))} catch {}
 state ||= initial();
+// Refresh the bilingual demo title without touching edits or personal drafts.
+const makerPost = state.posts.find(post => post.id === 4 && Array.isArray(post.title) && post.title[1] === 'Meet the maker');
+if (makerPost) makerPost.title[0] = 'يوم مع صانع الخزف';
 function persist() {
   try {localStorage.setItem(storageKey,JSON.stringify(state));return true}
   catch {return false}
